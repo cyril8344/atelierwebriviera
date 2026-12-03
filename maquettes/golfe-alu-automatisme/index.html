@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golfe Alu Automatisme · Menuiserie aluminium et portails au Muy</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Golfe Alu Automatisme, Le Muy (Var) : vente et pose de fenêtres et baies aluminium et PVC, volets roulants, portails motorisés et serrurerie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --anth:#2F353A;      /* anthracite, teinte des profilés */
+  --anth-2:#3C434A;
+  --ink:#14171A;
+  --alu:#C9CED2;       /* aluminium brossé */
+  --alu-l:#E6E9EB;
+  --blanc:#F5F6F4;
+  --golfe:#0E7C84;     /* bleu du golfe */
+  --golfe-l:#7FC4C6;
+  --line:rgba(20,23,26,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--blanc);color:var(--ink);font:400 17px/1.65 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,.syne{font-family:Syne,sans-serif;letter-spacing:-.02em;line-height:1.02}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+.kick{font:600 12px/1 "Inter Tight";letter-spacing:.22em;text-transform:uppercase;color:var(--golfe)}
+.kick.l{color:var(--golfe-l)}
+
+/* bandeau maquette */
+.maq{background:var(--ink);color:var(--alu);font-size:13px;text-align:center;padding:8px 16px}
+.maq b{color:#fff;font-weight:600}
+
+/* en-tête */
+header{position:absolute;left:0;right:0;z-index:20;color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+.marque{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marque .pro{width:30px;height:30px;border:2px solid #fff;position:relative}
+.marque .pro:before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:#fff;transform:translateX(-50%)}
+.marque .pro:after{content:"";position:absolute;left:4px;right:4px;bottom:4px;height:2px;background:var(--golfe-l)}
+.marque span{font:800 19px/1 Syne;letter-spacing:.02em}
+.marque small{display:block;font:500 10px/1.4 "Inter Tight";letter-spacing:.32em;opacity:.8;margin-top:3px}
+nav{display:flex;gap:30px;font-size:14px;font-weight:500}
+nav a{text-decoration:none;opacity:.9}
+nav a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 "Inter Tight";text-decoration:none;padding:16px 24px;border:1.5px solid currentColor;transition:.2s}
+.btn.plein{background:var(--golfe);border-color:var(--golfe);color:#fff}
+.btn.plein:hover{background:#0b6970}
+.btn.clair{color:#fff}
+.btn.clair:hover{background:#fff;color:var(--ink)}
+.tel-h{font-weight:600;text-decoration:none;font-size:15px;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:2px}
+
+/* hero : la photo vue à travers un châssis */
+.hero{position:relative;min-height:100svh;color:#fff;display:flex;align-items:flex-end;overflow:hidden;background:var(--anth)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(14,17,20,.6) 0%,rgba(14,17,20,.3) 30%,rgba(14,17,20,.25) 55%,rgba(14,17,20,.86) 100%)}
+.chassis{position:absolute;inset:96px 20px 20px;z-index:2;border:1px solid rgba(255,255,255,.35);pointer-events:none}
+.chassis:before{content:"";position:absolute;top:0;bottom:0;left:62%;width:1px;background:rgba(255,255,255,.25)}
+.hero .wrap{position:relative;z-index:3;padding:0 0 96px}
+.hero h1{font-size:clamp(44px,7.4vw,108px);font-weight:700;max-width:12ch;margin:22px 0 26px}
+.hero h1 em{font-style:normal;color:#A6E1E0}
+.hero h1,.hero p.sous{text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hero .kick{color:#fff;opacity:.85;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.hero p.sous{font-size:clamp(17px,1.6vw,20px);max-width:560px;opacity:.92}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.provi{position:absolute;z-index:4;right:30px;bottom:30px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:rgba(0,0,0,.45);padding:6px 10px;color:#fff}
+
+/* bande des matières */
+.matieres{background:var(--anth);color:#fff}
+.matieres .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.matieres .wrap>div{padding:34px 26px;border-left:1px solid rgba(255,255,255,.12)}
+.matieres .wrap>div:last-child{border-right:1px solid rgba(255,255,255,.12)}
+.matieres b{display:block;font:700 24px/1.1 Syne;margin-bottom:6px}
+.matieres span{font-size:14px;color:var(--alu)}
+
+/* savoir-faire : profilés numérotés */
+section{padding:130px 0}
+.tete{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:70px}
+.tete h2{font-size:clamp(36px,4.6vw,64px);font-weight:700;margin-top:18px}
+.tete p{color:#4a5157;max-width:470px}
+.metiers{border-top:2px solid var(--ink)}
+.metier{display:grid;grid-template-columns:110px 1.1fr 1.4fr 150px;gap:30px;align-items:baseline;padding:40px 0;border-bottom:1px solid var(--line);position:relative;transition:.25s}
+.metier:hover{padding-left:16px}
+.metier:hover:before{opacity:1}
+.metier:before{content:"";position:absolute;left:0;top:-1px;bottom:-1px;width:4px;background:var(--golfe);opacity:0;transition:.25s}
+.metier .n{font:600 15px/1 Syne;color:var(--golfe)}
+.metier h3{font-size:clamp(24px,2.5vw,34px);font-weight:700}
+.metier p{color:#4a5157}
+.metier .prix{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-align:right;color:var(--anth-2)}
+
+/* bandeaux photo */
+.bandeau{position:relative;min-height:88vh;display:flex;align-items:center;color:#fff;overflow:hidden;padding:0}
+.bandeau img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bandeau:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(14,17,20,.82) 0%,rgba(14,17,20,.45) 50%,rgba(14,17,20,.1) 100%)}
+.bandeau .wrap{position:relative;z-index:2}
+.bandeau h2{font-size:clamp(38px,5.4vw,78px);font-weight:700;max-width:13ch;margin:20px 0 24px}
+.bandeau p{max-width:500px;font-size:18px;opacity:.92}
+.bandeau .provi{right:24px;bottom:24px}
+
+/* méthode */
+.methode{background:var(--alu-l)}
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--ink)}
+.etape{padding:34px 28px 10px 0;border-right:1px solid var(--line);margin-right:28px}
+.etape:last-child{border-right:0;margin-right:0}
+.etape .n{display:flex;align-items:center;gap:12px;margin-bottom:24px;font:600 12px/1 "Inter Tight";letter-spacing:.2em;text-transform:uppercase;color:var(--golfe)}
+.etape .n i{font-style:normal;width:34px;height:34px;display:grid;place-items:center;background:var(--anth);color:#fff;font:600 15px/1 "Inter Tight";letter-spacing:0}
+.etape h3{font-size:22px;font-weight:700;margin-bottom:10px}
+.etape p{font-size:15.5px;color:#4a5157}
+
+/* entreprise */
+.ent{display:grid;grid-template-columns:1.05fr 1fr;gap:90px;align-items:start}
+.ent h2{font-size:clamp(36px,4.4vw,60px);font-weight:700;margin:18px 0 28px}
+.ent p+p{margin-top:16px}
+.ent .txt p{color:#3b4247}
+.engag{border-top:2px solid var(--ink)}
+.engag li{list-style:none;display:grid;grid-template-columns:44px 1fr;gap:10px;padding:26px 0;border-bottom:1px solid var(--line)}
+.engag li:before{content:"";width:22px;height:22px;border:2px solid var(--golfe);margin-top:4px;background:linear-gradient(var(--golfe),var(--golfe)) center/2px 100% no-repeat}
+.engag b{display:block;font:700 19px/1.25 Syne;margin-bottom:4px}
+.engag span{color:#4a5157;font-size:15.5px}
+
+/* zone */
+.communes{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:30px;max-width:640px}
+.communes span{font-size:14px;padding:7px 13px;border:1px solid rgba(255,255,255,.45)}
+.communes span.cle{background:#fff;color:var(--ink);border-color:#fff;font-weight:600}
+
+/* faq */
+.faq{max-width:900px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-of-type{border-top:2px solid var(--ink)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:28px 0;font:700 21px/1.3 Syne}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font:400 30px/1 "Inter Tight";color:var(--golfe);transition:.2s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details p{padding:0 0 28px;color:#4a5157;max-width:720px}
+
+/* contact */
+.contact{background:var(--anth);color:#fff}
+.contact .grille{display:grid;grid-template-columns:1fr 1.1fr;gap:90px}
+.contact h2{font-size:clamp(38px,4.8vw,66px);font-weight:700;margin:18px 0 26px}
+.contact .info{color:var(--alu)}
+.ligne{display:block;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.14);text-decoration:none}
+.ligne small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--golfe-l);margin-bottom:6px}
+.ligne b{font:600 22px/1.3 Syne;color:#fff}
+.verif{display:inline-block;font:600 10px/1 "Inter Tight";letter-spacing:.1em;text-transform:uppercase;background:#E8B44A;color:var(--ink);padding:4px 7px;margin-left:8px;vertical-align:middle}
+form{display:grid;gap:16px;background:var(--anth-2);padding:40px;border:1px solid rgba(255,255,255,.1)}
+form .deux{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--alu);display:grid;gap:8px}
+input,select,textarea{font:400 16px "Inter Tight";color:#fff;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.3);padding:10px 0;outline:none;border-radius:0}
+select option{color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--golfe-l)}
+textarea{min-height:100px;resize:vertical}
+form .btn{justify-content:center;margin-top:10px;cursor:pointer;font-family:"Inter Tight"}
+.merci{font-size:14px;color:var(--golfe-l)}
+
+footer{background:var(--ink);color:var(--alu);font-size:13px;padding:34px 0 40px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{text-decoration:none}
+
+/* boutons flottants */
+.wa{position:fixed;right:22px;bottom:22px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.wa svg{width:30px;height:30px;fill:#fff}
+.barre{display:none}
+
+@media (max-width:900px){
+  nav{display:none}
+  .tel-h{display:none}
+  header .wrap{height:70px}
+  .chassis{inset:80px 12px 12px}
+  .hero .wrap{padding-bottom:70px}
+  .matieres .wrap{grid-template-columns:1fr;padding:8px 0}
+  .matieres .wrap>div,.matieres .wrap>div:last-child{display:grid;grid-template-columns:42% 1fr;gap:14px;align-items:baseline;padding:16px 0;border:0;border-bottom:1px solid rgba(255,255,255,.12)}
+  .matieres .wrap>div:last-child{border-bottom:0}
+  .matieres b{font-size:17px;margin:0}
+  .matieres span{font-size:13.5px;line-height:1.45}
+  section{padding:84px 0}
+  .tete,.ent,.contact .grille{grid-template-columns:1fr;gap:34px}
+  .tete{margin-bottom:44px}
+  .metier{grid-template-columns:44px 1fr;gap:6px 14px;padding:30px 0}
+  .metier p,.metier .prix{grid-column:2}
+  .metier .prix{text-align:left;margin-top:6px}
+  .etapes{grid-template-columns:1fr 1fr;gap:0 20px}
+  .etape{margin-right:0;border-right:0;padding-right:0;border-bottom:1px solid var(--line);padding-bottom:24px}
+  .etape .n{margin-bottom:16px}
+  .bandeau{min-height:78vh}
+  .bandeau:before{background:linear-gradient(180deg,rgba(14,17,20,.35),rgba(14,17,20,.85))}
+  .bandeau .wrap{padding:90px 0}
+  form{padding:26px 20px}
+  form .deux{grid-template-columns:1fr}
+  .wa{bottom:84px;right:16px;width:52px;height:52px}
+  .barre{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:30}
+  .barre a{text-align:center;padding:18px 10px;font-weight:600;text-decoration:none;color:#fff;background:var(--anth)}
+  .barre a+a{background:var(--golfe)}
+  footer{padding-bottom:90px}
+  .provi{right:12px;bottom:12px}
+}
+</style>
+</head>
+<body>
+
+<div class="maq">Maquette préparée pour <b>Golfe Alu Automatisme</b> par Atelier Web Riviera. Photos provisoires, à remplacer par vos chantiers.</div>
+
+<header>
+  <div class="wrap">
+    <a class="marque" href="#"><i class="pro"></i><span>GOLFE ALU<small>AUTOMATISME</small></span></a>
+    <nav><a href="#savoir-faire">Savoir-faire</a><a href="#methode">Méthode</a><a href="#entreprise">L'entreprise</a><a href="#zone">Zone</a><a href="#contact">Contact</a></nav>
+    <a class="tel-h" href="tel:+33616482797">06 16 48 27 97</a>
+  </div>
+</header>
+
+<section class="hero">
+  <img src="photos/hero.jpg" alt="Grande baie coulissante en aluminium anthracite ouverte sur une terrasse et une piscine">
+  <div class="chassis"></div>
+  <div class="wrap">
+    <span class="kick l">Menuiserie aluminium &amp; PVC · Le Muy, Var</span>
+    <h1>Ouvrir la maison sur <em>la lumière</em> du Var.</h1>
+    <p class="sous">Fenêtres, baies coulissantes, volets roulants, portails motorisés : vente et pose par un artisan installé au Muy.</p>
+    <div class="ctas">
+      <a class="btn plein" href="#contact">Demander un devis</a>
+      <a class="btn clair" href="tel:+33616482797">Appeler le 06 16 48 27 97</a>
+    </div>
+  </div>
+  <span class="provi">Photo provisoire</span>
+</section>
+
+<div class="matieres">
+  <div class="wrap">
+    <div><b>Alu &amp; PVC</b><span>Fenêtres et baies sur mesure</span></div>
+    <div><b>Vente et pose</b><span>Un seul interlocuteur</span></div>
+    <div><b>Automatismes</b><span>Portails et volets motorisés</span></div>
+    <div><b>Le Muy</b><span>Est-Var et golfe de Saint-Tropez</span></div>
+  </div>
+</div>
+
+<section id="savoir-faire">
+  <div class="wrap">
+    <div class="tete">
+      <div><span class="kick">Savoir-faire</span><h2>Tout ce qui ouvre, ferme et protège la maison.</h2></div>
+      <p>Des menuiseries choisies pour le soleil, le sel et le mistral, posées proprement et réglées pour durer. Chaque projet commence par une visite et une prise de cotes chez vous.</p>
+    </div>
+    <div class="metiers">
+      <div class="metier"><span class="n">01</span><h3>Fenêtres &amp; baies coulissantes</h3><p>Aluminium ou PVC, en neuf comme en rénovation. Grandes baies à galandage ou coulissantes, profilés fins, double vitrage.</p><span class="prix">Sur devis</span></div>
+      <div class="metier"><span class="n">02</span><h3>Volets roulants</h3><p>Volets roulants aluminium, manuels ou motorisés, pose neuve ou remplacement de vos anciens volets.</p><span class="prix">Sur devis</span></div>
+      <div class="metier"><span class="n">03</span><h3>Portails &amp; automatismes</h3><p>Portails aluminium battants ou coulissants, motorisation d'un portail existant, télécommandes et interphonie.</p><span class="prix">Sur devis</span></div>
+      <div class="metier"><span class="n">04</span><h3>Serrurerie &amp; fermetures</h3><p>Portes d'entrée, portillons, grilles et fermetures de bâtiment, pour les particuliers comme pour les professionnels.</p><span class="prix">Sur devis</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="bandeau">
+  <img src="photos/baie.jpg" alt="Chambre ouverte par des baies vitrées d'angle sur un lac et des montagnes">
+  <div class="wrap">
+    <span class="kick l">L'exigence</span>
+    <h2>De grands vitrages, posés au millimètre.</h2>
+    <p>Une baie bien posée, c'est un vantail qui glisse d'un doigt, une étanchéité sans faille et une vue qui ne s'arrête pas au cadre.</p>
+  </div>
+  <span class="provi">Photo provisoire</span>
+</section>
+
+<section class="methode" id="methode">
+  <div class="wrap">
+    <div class="tete">
+      <div><span class="kick">Méthode</span><h2>Quatre temps, sans surprise.</h2></div>
+      <p>Du premier rendez-vous aux derniers réglages, vous savez à chaque étape ce qui est prévu et quand.</p>
+    </div>
+    <div class="etapes">
+      <div class="etape"><div class="n"><i>1</i>Étape</div><h3>Visite</h3><p>On se déplace chez vous, on écoute le projet et on prend les cotes exactes.</p></div>
+      <div class="etape"><div class="n"><i>2</i>Étape</div><h3>Devis</h3><p>Un devis clair, ligne par ligne : matériaux, teintes, options et délai.</p></div>
+      <div class="etape"><div class="n"><i>3</i>Étape</div><h3>Fabrication</h3><p>Menuiseries fabriquées sur mesure, aux dimensions de vos ouvertures.</p></div>
+      <div class="etape"><div class="n"><i>4</i>Étape</div><h3>Pose</h3><p>Pose soignée, réglages, mise en service des automatismes et chantier laissé propre.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="entreprise">
+  <div class="wrap ent">
+    <div class="txt">
+      <span class="kick">L'entreprise</span>
+      <h2>Un artisan du Muy, de la visite à la pose.</h2>
+      <p>Golfe Alu Automatisme est une entreprise artisanale installée au Muy. Elle vend et pose des menuiseries aluminium et PVC, des volets roulants, des portails et leurs automatismes, ainsi que des ouvrages de serrurerie.</p>
+      <p>Ici, la personne qui prend les cotes est celle qui suit la pose. Pas d'intermédiaire, pas de sous-traitance cachée : un seul numéro à appeler, du devis jusqu'à la télécommande du portail.</p>
+    </div>
+    <ul class="engag">
+      <li><div><b>Un seul interlocuteur</b><span>Le même artisan du premier rendez-vous aux réglages finaux.</span></div></li>
+      <li><div><b>Des matériaux pour la Côte</b><span>Aluminium et PVC choisis pour tenir face au soleil, au sel et au vent.</span></div></li>
+      <li><div><b>Un chantier propre</b><span>Protection des sols, évacuation des anciennes menuiseries, rien ne traîne.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="bandeau" id="zone">
+  <img src="photos/portail.jpg" alt="Portails aluminium anthracite dans une rue de villas méditerranéennes">
+  <div class="wrap">
+    <span class="kick l">Zone d'intervention</span>
+    <h2>Du Muy au golfe de Saint-Tropez.</h2>
+    <p>Basé au Muy, nous intervenons dans la vallée de l'Argens, la Dracénie et jusqu'au littoral.</p>
+    <div class="communes">
+      <span class="cle">Le Muy</span><span>Les Arcs</span><span>La Motte</span><span>Vidauban</span><span>Draguignan</span><span>Roquebrune-sur-Argens</span><span>Puget-sur-Argens</span><span>Fréjus</span><span>Saint-Raphaël</span><span>Sainte-Maxime</span><span>Grimaud</span><span>Saint-Tropez</span>
+    </div>
+  </div>
+  <span class="provi">Photo provisoire</span>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="tete">
+      <div><span class="kick">Questions fréquentes</span><h2>Avant de vous lancer.</h2></div>
+      <p>Les questions qu'on nous pose le plus souvent. Pour le reste, un appel suffit.</p>
+    </div>
+    <div class="faq">
+      <details><summary>Aluminium ou PVC, que choisir ?</summary><p>L'aluminium permet des profilés plus fins et de très grandes baies, avec un large choix de teintes. Le PVC est très isolant et plus économique. On vous conseille selon l'ouverture, l'exposition et votre budget.</p></details>
+      <details><summary>Pouvez-vous motoriser mon portail actuel ?</summary><p>Dans la plupart des cas, oui. On vérifie l'état du portail et des piliers, puis on propose la motorisation adaptée, battante ou coulissante, avec télécommandes.</p></details>
+      <details><summary>Faut-il changer tout le cadre pour remplacer une fenêtre ?</summary><p>Pas toujours. Selon l'état de l'existant, la pose peut se faire en rénovation sur le dormant conservé, ou en dépose totale. On vous explique les deux options sur place.</p></details>
+      <details><summary>Quels sont les délais ?</summary><p>Ils dépendent des menuiseries choisies et de la saison. Le délai est indiqué clairement sur le devis, avant toute signature.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap grille">
+    <div>
+      <span class="kick l">Contact</span>
+      <h2>Parlons de votre projet.</h2>
+      <p class="info">Décrivez-nous vos ouvertures en quelques mots : on vous rappelle pour fixer une visite.</p>
+      <div style="margin-top:30px">
+        <a class="ligne" href="tel:+33616482797"><small>Téléphone</small><b>06 16 48 27 97</b></a>
+        <div class="ligne"><small>E-mail</small><b>contact@…</b><span class="verif">à vérifier</span></div>
+        <div class="ligne"><small>Horaires</small><b>Du lundi au vendredi</b><span class="verif">à vérifier</span></div>
+        <div class="ligne"><small>Basé à</small><b>Le Muy (83490), Var</b></div>
+      </div>
+    </div>
+    <form onsubmit="event.preventDefault();document.getElementById('merci').hidden=false">
+      <div class="deux">
+        <label>Nom<input required autocomplete="name"></label>
+        <label>Téléphone<input type="tel" required autocomplete="tel"></label>
+      </div>
+      <div class="deux">
+        <label>Commune<input autocomplete="address-level2"></label>
+        <label>Projet<select><option>Fenêtres / baies</option><option>Volets roulants</option><option>Portail / automatisme</option><option>Serrurerie</option><option>Autre</option></select></label>
+      </div>
+      <label>Votre message<textarea placeholder="Nombre d'ouvertures, dimensions approximatives, matériau souhaité…"></textarea></label>
+      <button class="btn plein" type="submit">Envoyer ma demande</button>
+      <p class="merci" id="merci" hidden>Maquette : le formulaire sera branché à la mise en ligne.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Golfe Alu Automatisme · Le Muy (Var)</span>
+    <span><a href="#">Mentions légales</a> · Site réalisé par Atelier Web Riviera</span>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/33616482797" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3C4 15 3.6 13.5 3.6 12c0-4.6 3.8-8.4 8.4-8.4s8.4 3.8 8.4 8.4-3.8 8.2-8.4 8.2z"/></svg></a>
+<div class="barre"><a href="tel:+33616482797">Appeler</a><a href="#contact">Devis</a></div>
+</body>
+</html>
