@@ -44,15 +44,34 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;heigh
 .marque .pro:after{content:"";position:absolute;left:4px;right:4px;bottom:4px;height:2px;background:var(--golfe-l)}
 .marque span{font:800 19px/1 Syne;letter-spacing:.02em}
 .marque small{display:block;font:500 10px/1.4 "Inter Tight";letter-spacing:.32em;opacity:.8;margin-top:3px}
-nav{display:flex;gap:30px;font-size:14px;font-weight:500}
-nav a{text-decoration:none;opacity:.9}
-nav a:hover{opacity:1}
+header nav{display:flex;gap:30px;font-size:14px;font-weight:500}
+header nav a{text-decoration:none;opacity:.9}
+header nav a:hover{opacity:1}
 .btn{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 "Inter Tight";text-decoration:none;padding:16px 24px;border:1.5px solid currentColor;transition:.2s}
 .btn.plein{background:var(--golfe);border-color:var(--golfe);color:#fff}
 .btn.plein:hover{background:#0b6970}
 .btn.clair{color:#fff}
 .btn.clair:hover{background:#fff;color:var(--ink)}
 .tel-h{font-weight:600;text-decoration:none;font-size:15px;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:2px}
+
+.gauche{display:flex;align-items:center;gap:16px}
+.burger{width:48px;height:48px;flex:none;border:1px solid rgba(255,255,255,.45);background:rgba(20,23,26,.35);cursor:pointer;display:grid;place-content:center;gap:5px;transition:.2s}
+.burger span{display:block;width:20px;height:2px;background:#fff}
+.burger:hover{background:var(--golfe);border-color:var(--golfe)}
+.voile{position:fixed;inset:0;z-index:40;background:rgba(14,17,20,.55);opacity:0;visibility:hidden;transition:.3s}
+.voile.ouvert{opacity:1;visibility:visible}
+.menu{position:fixed;top:0;bottom:0;left:0;z-index:50;width:min(460px,90vw);background:var(--anth);color:#fff;transform:translateX(-102%);visibility:hidden;transition:transform .35s ease,visibility .35s;display:flex;flex-direction:column;padding:22px 30px calc(30px + env(safe-area-inset-bottom,0px));overflow-y:auto;border-right:1px solid rgba(255,255,255,.08)}
+.menu.ouvert{transform:none;visibility:visible}
+.menu-haut{display:flex;align-items:center;justify-content:space-between}
+.fermer{width:48px;height:48px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;font:300 30px/1 "Inter Tight";cursor:pointer}
+.menu nav{display:flex;flex-direction:column;margin:44px 0 auto}
+.menu nav a{display:flex;align-items:center;gap:18px;text-decoration:none;font:700 clamp(30px,8vw,40px)/1.1 Syne;letter-spacing:-.02em;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1);transition:.2s}
+.menu nav a i{font:600 13px/1 "Inter Tight";font-style:normal;width:30px;height:30px;flex:none;display:grid;place-items:center;border:1px solid var(--golfe-l);color:var(--golfe-l);letter-spacing:0}
+.menu nav a:hover{color:var(--golfe-l);padding-left:8px}
+.menu nav a:hover i{background:var(--golfe);border-color:var(--golfe);color:#fff}
+.menu-bas{margin-top:40px;display:grid;gap:6px;color:var(--alu);font-size:14px}
+.menu-bas a{font:700 26px/1.1 Syne;color:#fff;text-decoration:none}
+@media(prefers-reduced-motion:reduce){.menu,.voile{transition:none}}
 
 /* hero : la photo vue à travers un châssis */
 .hero{position:relative;min-height:100svh;color:#fff;display:flex;align-items:flex-end;overflow:hidden;background:var(--anth)}
@@ -166,7 +185,7 @@ footer a{text-decoration:none}
 .barre{display:none}
 
 @media (max-width:900px){
-  nav{display:none}
+  header nav{display:none}
   .tel-h{display:none}
   header .wrap{height:70px}
   .chassis{inset:80px 12px 12px}
@@ -205,11 +224,21 @@ footer a{text-decoration:none}
 
 <header>
   <div class="wrap">
-    <a class="marque" href="#"><i class="pro"></i><span>GOLFE ALU<small>AUTOMATISME</small></span></a>
+    <div class="gauche">
+      <button class="burger" type="button" aria-label="Ouvrir le menu" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <a class="marque" href="#"><i class="pro"></i><span>GOLFE ALU<small>AUTOMATISME</small></span></a>
+    </div>
     <nav><a href="#savoir-faire">Savoir-faire</a><a href="#methode">Méthode</a><a href="#entreprise">L'entreprise</a><a href="#zone">Zone</a><a href="#contact">Contact</a></nav>
     <a class="tel-h" href="tel:+33616482797">06 16 48 27 97</a>
   </div>
 </header>
+
+<div class="voile"></div>
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-haut"><a class="marque" href="#"><i class="pro"></i><span>GOLFE ALU<small>AUTOMATISME</small></span></a><button class="fermer" type="button" aria-label="Fermer le menu">×</button></div>
+  <nav><a href="#"><i>1</i>Accueil</a><a href="#savoir-faire"><i>2</i>Savoir-faire</a><a href="#methode"><i>3</i>Méthode</a><a href="#entreprise"><i>4</i>L'entreprise</a><a href="#zone"><i>5</i>Zone</a><a href="#contact"><i>6</i>Contact</a></nav>
+  <div class="menu-bas"><a href="tel:+33616482797">06 16 48 27 97</a><span>Le Muy (83490), Var</span></div>
+</div>
 
 <section class="hero">
   <img src="photos/hero.jpg" alt="Grande baie coulissante en aluminium anthracite ouverte sur une terrasse et une piscine">
@@ -357,5 +386,8 @@ footer a{text-decoration:none}
 
 <a class="wa" href="https://wa.me/33616482797" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3C4 15 3.6 13.5 3.6 12c0-4.6 3.8-8.4 8.4-8.4s8.4 3.8 8.4 8.4-3.8 8.2-8.4 8.2z"/></svg></a>
 <div class="barre"><a href="tel:+33616482797">Appeler</a><a href="#contact">Devis</a></div>
+<script>{const m=document.getElementById('menu'),b=document.querySelector('.burger'),f=m.querySelector('.fermer'),v=document.querySelector('.voile');
+const t=o=>{m.classList.toggle('ouvert',o);v.classList.toggle('ouvert',o);b.setAttribute('aria-expanded',o);m.setAttribute('aria-hidden',!o);document.body.style.overflow=o?'hidden':''};
+b.onclick=()=>t(true);f.onclick=()=>t(false);v.onclick=()=>t(false);m.querySelectorAll('nav a').forEach(a=>a.onclick=()=>t(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')t(false)});}</script>
 </body>
 </html>
