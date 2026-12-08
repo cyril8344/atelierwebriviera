@@ -164,3 +164,4 @@ header{background:var(--encre);border-color:#ffffff1a}
 .art-photos img{border-radius:14px;aspect-ratio:3/4;object-fit:cover;width:100%}
 .art-cta{margin-top:40px;background:var(--gris);border-radius:18px;padding:26px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
 .art-cta b{font-size:21px;color:var(--encre)}
+.meta{margin:4px 0 2px;font-size:15px;font-weight:700;color:var(--bleu)}.meta svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;vertical-align:-3px;margin-right:4px}.article .meta{font-size:17px;margin-top:10px}
