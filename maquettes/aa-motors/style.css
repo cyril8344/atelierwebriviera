@@ -144,3 +144,8 @@ header{background:var(--encre);border-color:#ffffff1a}
 .hero::before{background:linear-gradient(100deg,#0a1118f0 0%,#0a1118b0 40%,#0a111820 75%),linear-gradient(0deg,#0a1118 0%,transparent 40%)}
 @media(max-width:760px){.hero::before{background:linear-gradient(180deg,#0a1118cc,#0a1118ee)}}
 .slogan img{opacity:.75}
+
+.porte{overflow:hidden;padding-top:0}
+.porte-photo{margin:0 -26px 18px;width:calc(100% + 52px);max-width:none;aspect-ratio:16/9;object-fit:cover;filter:saturate(1.1)}
+@media(max-width:760px){.porte-photo{aspect-ratio:16/10}}
+.porte .tag{margin-top:0}
