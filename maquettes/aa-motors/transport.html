@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex, nofollow"><title>Transport de véhicules de prestige et de collection · AA Motors</title><meta name="description" content="Transport de voitures de luxe, de collection et de motos en remorque fermée, assuré tous risques, suivi GPS. France et Europe. Devis gratuit.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,600;0,800;1,800;1,900&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=13"></head><body>
+<link rel="stylesheet" href="style.css?v=14"></head><body>
 <div class="maq">Maquette préparée pour AA Motors par Atelier Web Riviera, avec vos photos.</div>
 <header><div class="in">
  <button class="burger" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -18,7 +18,7 @@
 <section class="bloc"><div class="in"><h2>Ce que nous transportons</h2>
 <ul class="liste-cases"><li>Voitures de prestige</li><li>Voitures de collection</li><li>Motos</li><li>Utilitaires</li><li>Buggys et quads</li></ul></div></section>
 <section class="bloc gris"><div class="in deux"><div><h2>Comment ça se passe</h2><ol class="etapes bleu"><li><b>Vous appelez ou remplissez le formulaire</b><span>Départ, arrivée, véhicule, date souhaitée.</span></li><li><b>Vous recevez votre devis</b><span>Un prix clair, sans surprise, avant tout engagement.</span></li><li><b>On charge votre véhicule</b><span>En remorque fermée, sanglé, assuré tous risques.</span></li><li><b>Vous suivez le trajet</b><span>Position GPS en temps réel jusqu'à la livraison.</span></li></ol></div>
-<figure><img src="photos/tr-gtc4.jpg" alt="Ferrari GTC4Lusso et la remorque fermée AA Motors"><figcaption>Remorque fermée AA Motors.</figcaption></figure></div></section>
+<figure class="defile"><div class="piste" tabindex="0" aria-label="Photos, faites défiler"><img src="photos/tr-gtc4.jpg" alt="Ferrari GTC4Lusso et la remorque fermée AA Motors"><img src="photos/tr-488-monaco.jpg" alt="Ferrari 488 Pista rouge sortie de la remorque AA Motors" loading="lazy"><img src="photos/tr-pagani.jpg" alt="Pagani Huayra Roadster dans la remorque fermée AA Motors" loading="lazy"><img src="photos/tr-488-nuit.jpg" alt="Ferrari 488 Pista devant la remorque éclairée, de nuit" loading="lazy"><img src="photos/tr-sf90.jpg" alt="Ferrari SF90 et la remorque AA Motors en ville" loading="lazy"><img src="photos/tr-revuelto.jpg" alt="Lamborghini Revuelto noire dans la remorque AA Motors" loading="lazy"></div><button class="fl g" type="button" aria-label="Photo précédente">‹</button><button class="fl d" type="button" aria-label="Photo suivante">›</button><div class="points"></div><figcaption>Remorque fermée AA Motors. Faites défiler les photos.</figcaption></figure></div></section>
 <section class="bloc"><div class="in"><h2>Ce qui est compris</h2>
 <div class="inclus"><div><b>Remorque fermée</b>Votre véhicule voyage à l'abri des regards, de la pluie et des gravillons.</div>
 <div><b>Assurance tous risques</b>Votre véhicule est couvert du chargement à la livraison.</div>
@@ -33,5 +33,9 @@
 <nav class="barre"><a class="b" href="contact.html">Devis transport</a><a class="o" href="tel:+33699657780">Panne ? Appeler</a></nav>
 <script>const b=document.querySelector('.burger'),m=document.getElementById('menu');const hp=()=>{const t=document.querySelector('header').getBoundingClientRect().bottom;m.style.top=t+'px';m.style.maxHeight=(innerHeight-t)+'px';};b.onclick=()=>{const o=m.hidden;hp();m.hidden=!o;b.setAttribute('aria-expanded',o);};addEventListener('scroll',()=>{if(!m.hidden)hp();},{passive:true});
 document.querySelectorAll('[data-onglet]').forEach(t=>t.onclick=()=>{document.querySelectorAll('[data-onglet]').forEach(x=>x.setAttribute('aria-selected',x===t));document.querySelectorAll('form[data-f]').forEach(f=>f.hidden=f.dataset.f!==t.dataset.onglet);});
-document.querySelectorAll('form[data-f]').forEach(f=>f.onsubmit=e=>{e.preventDefault();f.querySelector('.ok').hidden=false;});</script>
+document.querySelectorAll('form[data-f]').forEach(f=>f.onsubmit=e=>{e.preventDefault();f.querySelector('.ok').hidden=false;});
+document.querySelectorAll('.defile').forEach(f=>{const p=f.querySelector('.piste'),im=[...p.children],pt=f.querySelector('.points');if(im.length<2){f.classList.add('seul');return;}
+im.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Photo '+(i+1));b.onclick=()=>p.scrollTo({left:x.offsetLeft-p.offsetLeft,behavior:'smooth'});pt.appendChild(b);});
+const maj=()=>{const i=Math.round(p.scrollLeft/p.clientWidth);[...pt.children].forEach((b,j)=>b.setAttribute('aria-current',j===i));};p.addEventListener('scroll',maj,{passive:true});maj();
+f.querySelector('.g').onclick=()=>p.scrollBy({left:-p.clientWidth,behavior:'smooth'});f.querySelector('.d').onclick=()=>p.scrollBy({left:p.clientWidth,behavior:'smooth'});});</script>
 </body></html>

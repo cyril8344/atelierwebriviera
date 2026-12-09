@@ -212,3 +212,14 @@ section[hidden]{display:none}
 .logo img{height:60px}@media(max-width:560px){.logo img{height:54px}.logo span{display:none}}
 
 .menu{overflow-y:auto}
+.defile{position:relative;min-width:0}
+.defile .piste{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:18px;-webkit-overflow-scrolling:touch}
+.defile .piste::-webkit-scrollbar{display:none}
+.defile .piste img{flex:0 0 100%;scroll-snap-align:start;border-radius:0}
+.defile .fl{position:absolute;top:calc(50% - 40px);width:44px;height:44px;border-radius:50%;border:0;background:#0a1118b3;color:#fff;font-size:30px;line-height:1;cursor:pointer;display:none}
+.defile .fl.g{left:10px}.defile .fl.d{right:10px}
+@media(hover:hover){.defile .fl{display:block}}
+.defile .points{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.defile .points button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:var(--trait);cursor:pointer}
+.defile .points button[aria-current=true]{background:var(--turquoise);width:26px;border-radius:99px}
+.defile.seul .fl,.defile.seul .points{display:none}
