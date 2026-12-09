@@ -228,3 +228,15 @@ section[hidden]{display:none}
 .defile .etiquette b{font-family:'Saira';font-style:italic;font-weight:800;font-size:18px;text-transform:uppercase}
 .depannage-etq,.defile .etiquette[data-type^="Dépannage"]{border-left-color:var(--orange)}.defile .etiquette[data-type^="Dépannage"] small{color:#ffb27a}
 @media(max-width:700px){.bref .in{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px;padding:0 22px}.bref{padding:26px 0}.bref div{font-size:15px;line-height:1.35;margin:0;padding:4px 2px}.bref b,.bref small{font-size:11px}}
+.livraisons{background:var(--encre);padding-top:44px;padding-bottom:44px}.livraisons h2{color:#fff}.livraisons .titre-l a{color:var(--turquoise)}
+.liv-piste{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px;margin-top:18px}
+.liv-piste::-webkit-scrollbar{display:none}
+.liv{position:relative;flex:0 0 78%;scroll-snap-align:start;border-radius:16px;overflow:hidden;text-decoration:none;color:#fff;aspect-ratio:4/3}
+@media(min-width:700px){.liv{flex-basis:calc((100% - 28px)/3)}}
+.liv img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.liv:hover img{transform:scale(1.04)}
+.liv-i{position:absolute;inset:auto 0 0 0;padding:40px 14px 14px;background:linear-gradient(transparent,#0a1118e6);display:flex;flex-direction:column;gap:3px}
+.liv-i .tag{align-self:flex-start;background:var(--turquoise);color:var(--encre);margin:0 0 4px}
+.liv-i b{font-family:'Saira';font-style:italic;font-weight:800;text-transform:uppercase;font-size:17px;line-height:1.15}
+.liv-i small{color:var(--turquoise);font-weight:700;font-size:14px}
+.liv-nav{display:flex;align-items:center;gap:8px}.liv-nav button{display:none;width:38px;height:38px;border-radius:50%;border:2px solid #ffffff33;background:transparent;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+@media(hover:hover) and (min-width:700px){.liv-nav button{display:inline-block}.liv-nav a{margin-left:8px}}
