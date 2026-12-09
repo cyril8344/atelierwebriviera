@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex, nofollow"><title>Une Aventador SV venue d'Oman · Actualités AA Motors</title><meta name="description" content="Une Lamborghini immatriculée à l'étranger, sur la Croisette.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,600;0,800;1,800;1,900&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=12"></head><body>
+<link rel="stylesheet" href="style.css?v=13"></head><body>
 <div class="maq">Maquette préparée pour AA Motors par Atelier Web Riviera, avec vos photos.</div>
 <header><div class="in">
  <button class="burger" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -25,7 +25,7 @@
  <div><b>Le site</b><br><a href="index.html">Accueil</a><br><a href="transport.html">Transport de véhicules</a><br><a href="depannage.html">Dépannage 24 h/24</a><br><a href="actualites.html">Actualités</a><br><a href="contact.html">Devis et contact</a></div>
 </div><p class="legal">© 2026 AA Motors · SASU · SIREN 984 757 658 · <a href="mentions-legales.html">Mentions légales</a> · Site réalisé par Atelier Web Riviera</p></footer>
 <nav class="barre"><a class="b" href="contact.html">Devis transport</a><a class="o" href="tel:+33699657780">Panne ? Appeler</a></nav>
-<script>const b=document.querySelector('.burger'),m=document.getElementById('menu');b.onclick=()=>{const o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',o);};
+<script>const b=document.querySelector('.burger'),m=document.getElementById('menu');const hp=()=>{const t=document.querySelector('header').getBoundingClientRect().bottom;m.style.top=t+'px';m.style.maxHeight=(innerHeight-t)+'px';};b.onclick=()=>{const o=m.hidden;hp();m.hidden=!o;b.setAttribute('aria-expanded',o);};addEventListener('scroll',()=>{if(!m.hidden)hp();},{passive:true});
 document.querySelectorAll('[data-onglet]').forEach(t=>t.onclick=()=>{document.querySelectorAll('[data-onglet]').forEach(x=>x.setAttribute('aria-selected',x===t));document.querySelectorAll('form[data-f]').forEach(f=>f.hidden=f.dataset.f!==t.dataset.onglet);});
 document.querySelectorAll('form[data-f]').forEach(f=>f.onsubmit=e=>{e.preventDefault();f.querySelector('.ok').hidden=false;});</script>
 </body></html>

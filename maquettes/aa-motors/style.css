@@ -210,3 +210,5 @@ section[hidden]{display:none}
 .logo{flex-direction:row;align-items:center;gap:10px}.logo img{height:52px;width:auto;flex:none}.logo span{display:flex;flex-direction:column;min-width:0;line-height:1.1}
 .logo-pied{width:120px;height:auto;margin-bottom:10px}
 .logo img{height:60px}@media(max-width:560px){.logo img{height:54px}.logo span{display:none}}
+
+.menu{overflow-y:auto}
