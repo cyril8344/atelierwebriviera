@@ -171,10 +171,10 @@ header{background:var(--encre);border-color:#ffffff1a}
 .devis-accueil{background:var(--bleu-clair)}
 .avis-ligne{font-size:20px;margin:8px 0 14px}
 .carte-form{background:#fff;padding:28px;border-radius:20px;box-shadow:0 20px 50px #0a111818}
-.wa{position:fixed;right:18px;bottom:84px;z-index:31;display:flex;align-items:center;gap:8px;background:#25d366;color:#fff;text-decoration:none;font-weight:700;padding:12px 16px;border-radius:99px;box-shadow:0 10px 24px #0004}
-.wa svg{width:26px;height:26px;fill:#fff}
-.wa span{display:none}
-@media(min-width:1000px){.wa{bottom:24px;right:24px}.wa span{display:inline}}
+
+
+
+@media(min-width:1000px){}
 .texte-legal h2{font-size:24px;margin:30px 0 10px}
 .legal a{color:#c8d1da}
 
