@@ -227,3 +227,4 @@ section[hidden]{display:none}
 .defile .etiquette small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--turquoise);font-weight:700}
 .defile .etiquette b{font-family:'Saira';font-style:italic;font-weight:800;font-size:18px;text-transform:uppercase}
 .depannage-etq,.defile .etiquette[data-type^="Dépannage"]{border-left-color:var(--orange)}.defile .etiquette[data-type^="Dépannage"] small{color:#ffb27a}
+@media(max-width:700px){.bref .in{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px;padding:0 22px}.bref{padding:26px 0}.bref div{font-size:15px;line-height:1.35;margin:0;padding:4px 2px}.bref b,.bref small{font-size:11px}}
