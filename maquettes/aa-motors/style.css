@@ -223,3 +223,7 @@ section[hidden]{display:none}
 .defile .points button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:var(--trait);cursor:pointer}
 .defile .points button[aria-current=true]{background:var(--turquoise);width:26px;border-radius:99px}
 .defile.seul .fl,.defile.seul .points{display:none}
+.defile .etiquette{position:absolute;left:12px;top:12px;max-width:calc(100% - 24px);background:#0a1118d9;color:#fff;padding:8px 14px;border-radius:12px;line-height:1.2;pointer-events:none;border-left:4px solid var(--turquoise)}
+.defile .etiquette small{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--turquoise);font-weight:700}
+.defile .etiquette b{font-family:'Saira';font-style:italic;font-weight:800;font-size:18px;text-transform:uppercase}
+.depannage-etq,.defile .etiquette[data-type^="Dépannage"]{border-left-color:var(--orange)}.defile .etiquette[data-type^="Dépannage"] small{color:#ffb27a}
