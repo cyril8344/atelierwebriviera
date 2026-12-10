@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0e1626">
+<title>Atelier · Appli</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#0e1626;--card:#16213a;--fg:#eef1f7;--mut:#97a3bc;--line:#26324d;--gold:#d8ab52;--ok:#5cc28a;--bad:#e07a6a}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;max-width:520px;margin:0 auto;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer}
+.pane{display:none;flex:1;min-height:0;flex-direction:column}.pane.on{display:flex}
+header{padding:calc(12px + env(safe-area-inset-top)) 16px 8px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+h1{font-size:1rem;margin:0;color:var(--mut);font-weight:600}
+h2{font-size:.8rem;color:var(--gold);text-transform:uppercase;letter-spacing:.04em;margin:18px 0 8px}
+.big{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
+.bar{height:8px;background:var(--line);border-radius:99px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.stats{display:flex;gap:14px;color:var(--mut);font-size:.85rem;margin-top:6px;flex-wrap:wrap}
+main{flex:1;overflow:auto;padding:8px 16px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.chip{align-self:flex-start;background:#d8ab5222;color:var(--gold);border-radius:99px;padding:3px 10px;font-size:.8rem;font-weight:600}
+.name{font-size:1.5rem;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.ville{color:var(--mut)}.tel{font-variant-numeric:tabular-nums;color:var(--mut);font-size:.9rem}
+.msg{color:var(--mut);font-size:.88rem;border-left:2px solid var(--line);padding-left:10px;margin:0}
+.next{color:var(--mut);font-size:.85rem;margin:12px 2px}
+.dock{padding:10px 16px 12px;display:flex;flex-direction:column;gap:8px}
+.send{display:flex;align-items:center;justify-content:center;height:76px;border:0;border-radius:18px;background:var(--gold);color:#0e1626;font-size:1.3rem;font-weight:800;text-decoration:none}
+.send:active{transform:scale(.98)}.send.off{opacity:.4;pointer-events:none}
+.sub{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.sub button,.btn{min-height:46px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--fg);font-weight:600;font-size:.9rem;padding:8px 10px}
+.btn.gold{border-color:var(--gold);color:var(--gold)}
+nav{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+nav button{background:none;border:0;color:var(--mut);padding:12px 0 calc(12px + env(safe-area-inset-bottom));font-weight:600}
+nav button[aria-current]{color:var(--gold)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:260px;background:#1f2d4b;border:1px solid var(--ok);padding:10px 14px;border-radius:12px;display:none;gap:14px;align-items:center;font-size:.9rem;max-width:92%;white-space:nowrap}
+.toast span{overflow:hidden;text-overflow:ellipsis}.toast b{color:var(--ok)}.toast button{background:none;border:0;color:var(--gold);font-weight:700;padding:6px}
+.call{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;display:flex;flex-direction:column;gap:6px}
+.when{color:var(--gold);font-size:.78rem;font-weight:700;text-transform:uppercase}
+.call p{margin:0;color:var(--mut);font-size:.88rem}.call p b{color:var(--fg);font-weight:600}
+.res{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.res a,.res button{border:1px solid var(--line);background:none;color:var(--fg);border-radius:99px;padding:8px 12px;font-size:.85rem;text-decoration:none}
+.res a{background:var(--gold);color:#0e1626;border-color:var(--gold);font-weight:700}
+.res button[aria-pressed=true]{border-color:var(--ok);color:var(--ok)}
+.k{display:grid;grid-template-columns:1fr 1fr;gap:10px}.k div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--mut);font-size:.85rem}.k b{display:block;font-size:1.6rem;color:var(--fg)}
+.j{border-bottom:1px solid var(--line);padding:8px 0;font-size:.88rem}.j b{color:var(--gold);font-weight:600;margin-right:6px}
+.lock{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;gap:12px;color:var(--mut)}
+textarea{width:100%;min-height:150px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:10px;font:14px/1.4 system-ui}
+.ul{margin:0;padding-left:18px;color:var(--mut);font-size:.9rem}.ul li{margin:4px 0}.ul b{color:var(--fg)}
+.note{font-size:.8rem;color:var(--mut);margin:8px 0}
+
+/* ---- Ordinateur ---- */
+.pc{display:none}#queue{display:none}
+@media (min-width:900px){
+ .toast{bottom:24px;left:auto;right:24px;transform:none}
+ body{max-width:1240px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+ nav{order:-1;grid-row:1;display:flex;gap:4px;border:0;border-bottom:1px solid var(--line);padding:10px 24px}
+ nav button{padding:10px 18px;border-radius:10px;font-size:1rem}nav button[aria-current]{background:#d8ab5222}
+ .pane{grid-row:2}
+ #p-envoi.on{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:24px;align-content:start;padding:0 24px}
+ #p-envoi header{grid-column:1/-1;padding:16px 0 8px}
+ #sendmain{grid-column:1;padding:8px 0;overflow:visible;flex:none}#dock{grid-column:1;padding:0 0 20px}
+ #queue{display:block;grid-column:2;grid-row:2/4;overflow:auto;max-height:calc(100vh - 220px);padding:8px 0 20px}
+ .pc{display:flex}.mob{display:none!important}
+ .name{font-size:1.9rem}.msg{font-size:1rem}
+ #calls,#tab{padding:16px 24px}
+ .cgrid{grid-template-columns:1fr 1fr}#calls>.call,#calls>h2,#calls>button,#calls>.res{max-width:820px}
+ .k{grid-template-columns:repeat(6,1fr)}
+}
+.cgrid{display:grid;gap:10px;margin-bottom:12px}.cgrid .call{margin:0}
+.q{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;font-size:.88rem;color:var(--mut)}
+.q.cur{background:var(--card);color:var(--fg);outline:1px solid var(--gold)}.q.ok{opacity:.45;text-decoration:line-through}
+.steps{flex-direction:column;gap:8px}
+.step{display:flex;align-items:center;gap:12px;height:62px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--fg);font-size:1.05rem;font-weight:700;padding:0 18px;text-align:left}
+.step.go{background:var(--gold);color:#0e1626;border-color:var(--gold)}.step.did{border-color:var(--ok);color:var(--ok)}
+.step kbd,.sub kbd{margin-left:auto;font:600 .75rem system-ui;border:1px solid currentColor;border-radius:6px;padding:2px 6px;opacity:.7}
+.hint{color:var(--mut);font-size:.82rem;margin:4px 0 0}.hint a{color:var(--gold)}
+.hh{font-size:1.7rem;color:var(--fg);margin:8px 0 4px}
+.tiles{display:grid;gap:12px;margin:14px 0}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;color:var(--fg)}
+.tile:hover{border-color:var(--gold)}.tile .ic{font-size:1.8rem}.tile .tt{font-size:1.3rem;font-weight:800}.tile .tb{color:var(--gold);font-weight:700}.tile .tx{color:var(--mut);font-size:.92rem}.tile .tg{margin-top:6px;background:var(--gold);color:#0e1626;border-radius:10px;padding:10px 16px;font-weight:800}
+#home{padding:16px}
+@media (min-width:900px){.tiles{grid-template-columns:repeat(3,1fr)}#home{padding:24px}.hh{font-size:2.2rem}}
+@media (max-width:899px){nav{grid-template-columns:repeat(4,1fr)}nav button{font-size:.72rem}}
+.days{display:flex;gap:8px;overflow-x:auto;margin-bottom:10px}
+.day{flex:1 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:12px;padding:8px 12px;font-size:.85rem}
+.day span{color:var(--mut);font-size:.78rem}.day.on{border-color:var(--gold);background:#d8ab5222}.day.on b{color:var(--gold)}
+.days.big .day{padding:14px 16px;font-size:1rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+
+<div class="lock" id="lock"><b style="color:var(--fg)">Appli privée</b><span id="lockmsg">Chargement…</span></div>
+
+<section class="pane" id="p-home"><main id="home"></main></section>
+<section class="pane" id="p-envoi">
+ <header>
+  <div class="days" id="days"></div>
+  <div class="row"><h1 id="ltitle">Liste du jour</h1><span class="big" id="cnt">0 / 0</span></div>
+  <div class="bar"><i id="prog" style="width:0"></i></div>
+  <div class="stats"><span id="rate"></span><span id="eta"></span></div>
+ </header>
+ <main id="sendmain">
+  <div class="card">
+   <span class="chip" id="job"></span>
+   <div class="name" id="name"></div>
+   <div class="ville" id="ville"></div>
+   <div class="tel" id="tel"></div>
+   <p class="msg" id="msg"></p>
+  </div>
+  <p class="next" id="next"></p>
+  <div id="endbox" hidden></div>
+ </main>
+ <div class="dock" id="dock">
+  <a class="send mob" id="send" href="#">Envoyer le SMS ➜</a>
+  <div class="pc steps">
+   <button class="step go" id="s1" type="button">1 · Copier le numéro <kbd>Espace</kbd></button>
+   <button class="step" id="s2" type="button">2 · Copier le message <kbd>Espace</kbd></button>
+   <button class="step" id="s3" type="button">3 · C'est envoyé, suivant <kbd>Entrée</kbd></button>
+   <p class="hint">Dans <a href="https://messages.google.com/web/conversations/new" target="_blank" rel="noopener">Google Messages</a> : colle le numéro, Entrée, colle le message, Entrée. Raccourcis : P passer, M mauvais n°, ← précédent.</p>
+  </div>
+  <div class="sub"><button id="back" type="button">↩ Précédent</button><button id="skip" type="button">Passer</button><button id="bad" type="button">Mauvais n°</button></div>
+ </div>
+ <aside id="queue"></aside>
+</section>
+<section class="pane" id="p-appels"><main id="calls"></main></section>
+<section class="pane" id="p-tab"><main id="tab"></main></section>
+
+<nav id="nav" hidden><button type="button" aria-current="page" data-p="p-home">🏠 Accueil</button><button type="button" data-p="p-envoi">✉ SMS du jour</button><button type="button" data-p="p-appels">📞 Plans d'appel</button><button type="button" data-p="p-tab">📊 Tableau de bord</button></nav>
+<div class="toast" id="toast"><span><b>✓</b> <span id="tt"></span></span><button id="undo" type="button">Annuler</button></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const b64=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+
+let D,L=[],S,pending=null,lastAct=null,tm;
+function lock(m){$("lockmsg").textContent=m}
+
+async function load(){
+  let k=null;const h=location.hash.match(/k=([A-Za-z0-9_-]+)/);
+  if(h){k=h[1];ls.set("awr_k",k);history.replaceState(null,"",location.pathname)}else k=ls.get("awr_k",null);
+  if(!k){lock("Ouvre le lien complet reçu (avec la clé) une première fois sur ce téléphone.");return}
+  try{
+    const r=await fetch("d.txt?t="+Date.now(),{cache:"no-store"});const raw=b64((await r.text()).trim());
+    const key=await crypto.subtle.importKey("raw",b64(k),"AES-GCM",false,["decrypt"]);
+    const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:raw.slice(0,12)},key,raw.slice(12));
+    D=JSON.parse(new TextDecoder().decode(plain));
+  }catch(e){lock("Impossible d'ouvrir les données (clé ou connexion). Rouvre le lien complet.");return}
+  $("lock").remove();$("nav").hidden=false;$("p-home").classList.add("on");
+  if(D.listes&&D.listes.length){const cur=ls.get("awr_cur",null);D.liste=D.listes.find(x=>x.id===cur)||D.listes[0]}
+  L=D.liste.items;
+  S=ls.get("awr_s_"+D.liste.id,{i:0,st:{},t0:null,n:0,tlast:null});
+  initEnvoi();renderCalls();renderTab();renderHome();
+  if(ls.get("awr_go",0)){ls.set("awr_go",0);go("p-envoi")}
+}
+
+/* ---------- ENVOI ---------- */
+function msg(p){return p.m}
+function sentCount(){return Object.values(S.st).filter(v=>v==="ok").length}
+function save(){ls.set("awr_s_"+D.liste.id,S)}
+function show(){
+  $("ltitle").textContent=D.liste.titre;
+  const done=sentCount();$("cnt").textContent=done+" / "+L.length;$("prog").style.width=(L.length?done/L.length*100:0)+"%";
+  if(S.t0&&S.n>1){const s=(S.tlast-S.t0)/1000/(S.n-1);$("rate").textContent="Rythme : "+Math.round(s)+" s / SMS";
+    const left=L.length-Object.keys(S.st).length;$("eta").textContent=left>0?"Fin dans ~"+Math.max(1,Math.ceil(left*s/60))+" min":""}
+  while(S.i<L.length&&S.st[S.i])S.i++;
+  const p=L[S.i];
+  if(!p){endScreen();return}
+  $("sendmain").querySelector(".card").hidden=false;$("next").hidden=false;$("endbox").hidden=true;$("dock").hidden=false;
+  $("job").textContent=p.j;$("name").textContent=p.n;$("ville").textContent=p.c;$("tel").textContent=p.t;$("msg").textContent=msg(p);
+  let nx=S.i+1;while(nx<L.length&&S.st[nx])nx++;
+  $("next").textContent=L[nx]?"Ensuite : "+L[nx].n+" · "+L[nx].j:"Dernier de la liste";
+  $("send").href="sms:"+p.d+"?body="+encodeURIComponent(msg(p));
+  step=1;paintSteps();renderQueue();
+}
+function endScreen(){
+  $("dock").hidden=true;$("sendmain").querySelector(".card").hidden=true;$("next").hidden=true;
+  const m=$("endbox");m.hidden=false;const bil=bilan();
+  m.innerHTML='<div class="card"><div class="name">Liste terminée</div><p class="msg">'+sentCount()+' envoyés sur '+L.length+'. Copie le bilan et colle-le dans le projet : je mets le fichier à jour.</p></div>'
+   +'<h2>Bilan</h2><textarea id="bil" readonly>'+esc(bil)+'</textarea><div class="res" style="margin-top:10px"><button class="btn gold" id="cpy" type="button">Copier le bilan</button><button class="btn" id="reo" type="button">Revoir les passés</button></div>';
+  $("cpy").onclick=()=>copy(bil,$("cpy"));
+  $("reo").onclick=()=>{for(const k in S.st)if(S.st[k]==="skip")delete S.st[k];S.i=0;save();show()};
+}
+function bilan(){
+  const by=t=>L.filter((p,i)=>S.st[i]===t);
+  const ok=by("ok"),sk=L.filter((p,i)=>!S.st[i]||S.st[i]==="skip"),bad=by("bad");
+  let s="Bilan "+D.liste.titre+" : "+ok.length+" envoyés sur "+L.length+".";
+  if(sk.length)s+="\nPas envoyés ("+sk.length+") : "+sk.map(p=>p.n+" ("+p.t+")").join(", ");
+  if(bad.length)s+="\nMauvais numéro ("+bad.length+") : "+bad.map(p=>p.n+" ("+p.t+")").join(", ");
+  const C=ls.get("awr_calls",{});const cl=Object.entries(C).filter(([k,v])=>v&&v.d===today());
+  if(cl.length)s+="\nAppels du jour : "+cl.map(([k,v])=>k+" → "+v.r).join(" ; ");
+  return s;
+}
+function today(){const d=new Date();return d.getDate()+"/"+(d.getMonth()+1)}
+async function copy(t,btn){try{await navigator.clipboard.writeText(t);btn.textContent="Copié ✓"}catch(e){const a=$("bil");a.focus();a.select();btn.textContent="Sélectionné : copie-le"}}
+function toast(t,undoable){$("tt").textContent=t;$("undo").hidden=!undoable;$("toast").style.display="flex";clearTimeout(tm);tm=setTimeout(()=>$("toast").style.display="none",4500)}
+function mark(i,v){S.st[i]=v;lastAct=i;if(v==="ok"){const now=Date.now();if(!S.t0)S.t0=now;S.tlast=now;S.n++}save();show()}
+let step=1;
+function paintSteps(){["s1","s2","s3"].forEach((id,k)=>{const b=$(id);if(!b)return;b.classList.toggle("go",k+1===step);b.classList.toggle("did",k+1<step)})}
+async function clip(t){try{await navigator.clipboard.writeText(t);return true}catch(e){return false}}
+function renderQueue(){const q=$("queue");if(!q||getComputedStyle(q).display==="none")return;
+  const st=S.st;let h='<h2 style="margin-top:0">Liste ('+L.length+')</h2>';
+  h+=L.map((p,i)=>'<div class="q'+(i===S.i?' cur':'')+(st[i]==="ok"?' ok':'')+'" '+(i===S.i?'id="qcur"':'')+'><span>'+esc(p.n)+'</span><span>'+esc(p.c)+'</span></div>').join("");
+  q.innerHTML=h;const c=$("qcur");if(c)c.scrollIntoView({block:"center"})}
+function pcNext(){const p=L[S.i];if(!p)return;
+  if(step===1){clip(p.t.replace(/\s/g,""));step=2;toast("Numéro copié",false)}
+  else if(step===2){clip(msg(p));step=3;toast("Message copié",false)}
+  else{const i=S.i;mark(i,"ok");toast(L[i].n+" envoyé",true);return}
+  paintSteps()}
+function pick(id){ls.set("awr_cur",id);ls.set("awr_go",1);location.reload()}
+function daysHtml(){return (D.listes||[]).map(x=>{const st=ls.get("awr_s_"+x.id,{st:{}}),n=Object.values(st.st||{}).filter(v=>v==="ok").length;
+  return '<button type="button" class="day'+(x.id===D.liste.id?' on':'')+'" data-day="'+esc(x.id)+'"><b>'+esc(x.jour)+'</b><span>'+n+' / '+x.items.length+' envoyés</span></button>'}).join("")}
+function bindDays(root){root.querySelectorAll("[data-day]").forEach(b=>b.onclick=e=>{e.stopPropagation();if(b.dataset.day===D.liste.id){go("p-envoi");return}pick(b.dataset.day)})}
+function initEnvoi(){
+  if(D.listes&&D.listes.length>1){$("days").innerHTML=daysHtml();bindDays($("days"))}
+  $("s1").onclick=()=>{step=1;pcNext()};$("s2").onclick=()=>{step=2;pcNext()};$("s3").onclick=()=>{step=3;pcNext()};
+  document.addEventListener("keydown",e=>{if(!$("p-envoi").classList.contains("on")||e.target.closest("textarea,input")||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.key===" "){e.preventDefault();if(step<3)pcNext()}
+    else if(e.key==="Enter"){e.preventDefault();step=3;pcNext()}
+    else if(e.key==="p"||e.key==="P")$("skip").click();
+    else if(e.key==="m"||e.key==="M")$("bad").click();
+    else if(e.key==="ArrowLeft")$("back").click()});
+  let hid=false;
+  $("send").onclick=()=>{pending=S.i;hid=false};
+  document.addEventListener("visibilitychange",()=>{
+    if(document.visibilityState==="hidden"){if(pending!=null)hid=true;return}
+    if(pending==null||!hid)return;const i=pending;pending=null;hid=false;mark(i,"ok");toast(L[i].n+" envoyé",true)});
+  $("undo").onclick=()=>{if(lastAct==null)return;if(S.st[lastAct]==="ok")S.n=Math.max(0,S.n-1);delete S.st[lastAct];S.i=lastAct;lastAct=null;save();$("toast").style.display="none";show()};
+  $("skip").onclick=()=>{const i=S.i;mark(i,"skip");toast(L[i].n+" passé",true)};
+  $("bad").onclick=()=>{const i=S.i;mark(i,"bad");toast(L[i].n+" : mauvais n°",true)};
+  $("back").onclick=()=>{let j=S.i-1;while(j>=0&&!S.st[j])j--;if(j<0)return;if(S.st[j]==="ok")S.n=Math.max(0,S.n-1);delete S.st[j];S.i=j;save();show()};
+  show();
+}
+
+/* ---------- APPELS ---------- */
+const R=["Pas répondu","Rappeler","Oui","Non"];
+const ul=x=>Array.isArray(x)&&x.length?'<ul class="ul">'+x.map(v=>'<li>'+(Array.isArray(v)?'<b>'+esc(v[0])+'</b> '+esc(v[1]):esc(v))+'</li>').join("")+'</ul>':"";
+const sec=(t,h)=>h?'<h2>'+t+'</h2>'+h:"";
+function renderCalls(open){
+  const C=ls.get("awr_calls",{});const items=D.appels||[];
+  if(open!=null){const a=items[open],f=a.fiche||{},st=C[a.nom];
+    $("calls").innerHTML='<button class="btn" id="cback" type="button">← Tous les clients</button>'
+    +'<div class="call" style="margin-top:10px"><div class="when">'+esc(a.quand||"")+' · '+esc(a.statut)+'</div><div class="name" style="font-size:1.3rem">'+esc(a.nom)+'</div>'
+    +'<p>'+esc(a.metier)+' · '+esc(a.commune)+'</p><p><b>À faire :</b> '+esc(a.prochaine)+'</p>'
+    +'<div class="res">'+(a.tel?'<a href="tel:'+esc(a.tel.replace(/\s/g,""))+'">📞 Appeler '+esc(a.tel)+'</a>':'<span class="note">Numéro dans le fichier</span>')
+    +(a.tel&&f.sms?'<a href="sms:'+esc(a.tel.replace(/\s/g,""))+'?body='+encodeURIComponent(f.sms)+'">✉ SMS de suivi</a>':'')+'</div>'
+    +'<div class="res">'+R.map(r=>'<button type="button" data-r="'+r+'" aria-pressed="'+(!!st&&st.r===r&&st.d===today())+'">'+r+'</button>').join("")+'</div></div>'
+    +sec("Attention",f.attention?'<p class="msg">'+esc(f.attention)+'</p>':"")
+    +sec("Pour ouvrir l'appel",f.accroche?'<p class="msg" style="color:var(--fg)">« '+esc(f.accroche)+' »</p>':"")
+    +sec("À savoir",a.a_savoir?'<p class="msg">'+esc(a.a_savoir)+'</p>':"")
+    +sec("Ses atouts",ul(f.atouts))+sec("Arguments",ul(f.arguments))+sec("Formules à proposer",ul(f.formules))
+    +sec("S'il dit…",ul(f.objections))+sec("À lui demander",ul(f.demander))
+    +sec("Pour conclure",f.conclure?'<p class="msg" style="color:var(--fg)">« '+esc(f.conclure)+' »</p>':"")
+    +sec("SMS de suivi",f.sms?'<p class="msg">'+esc(f.sms)+'</p>':"")
+    +sec("Historique",(a.journal||[]).map(e=>'<div class="j"><b>'+esc(e.date)+'</b>'+esc(e.texte)+'</div>').join(""));
+    $("cback").onclick=()=>{renderCalls();$("calls").scrollTop=0};
+    $("calls").querySelectorAll("button[data-r]").forEach(b=>b.onclick=()=>{const C=ls.get("awr_calls",{});C[a.nom]={r:b.dataset.r,d:today()};ls.set("awr_calls",C);renderCalls(open)});
+    $("calls").scrollTop=0;return}
+  $("calls").innerHTML='<h2 style="margin-top:4px">Plans d\'appel · '+items.length+' clients</h2>'+(items.length?"":'<p class="note">Aucun client en cours.</p>')+'<div class="cgrid">'+items.map((a,i)=>{const st=C[a.nom];
+    return '<button class="call" type="button" data-o="'+i+'" style="text-align:left;color:inherit;width:100%"><div class="when">'+esc(a.quand||"")+' · '+esc(a.statut)+(st&&st.d===today()?' · '+esc(st.r):'')+'</div><b>'+esc(a.nom)+' ('+esc(a.commune)+')</b><p>'+esc(a.prochaine)+'</p><p style="color:var(--gold)">Ouvrir le plan d\'appel →</p></button>'}).join("")+'</div>'
+    +'<button class="btn gold" id="cpyc" type="button">Copier les résultats d\'appels du jour</button>';
+  $("calls").querySelectorAll("button[data-o]").forEach(b=>b.onclick=()=>renderCalls(+b.dataset.o));
+  $("cpyc").onclick=async()=>{const C=ls.get("awr_calls",{});const t="Appels du "+today()+" : "+Object.entries(C).filter(([k,v])=>v.d===today()).map(([k,v])=>k+" → "+v.r).join(" ; ");try{await navigator.clipboard.writeText(t);$("cpyc").textContent="Copié ✓"}catch(e){$("cpyc").textContent=t}};
+}
+
+/* ---------- TABLEAU ---------- */
+function renderTab(){
+  const T=D.tableau,c=T.chiffres||{};
+  const k=[["SMS envoyés",c.contactes],["Réponses",c.reponses],["Oui reçus",c.favorables],["Prospects en stock",T.stock],["Maquettes en ligne",c.maquettes_en_ligne],["Clients signés",c.ventes]];
+  $("tab").innerHTML='<p class="note">Mis à jour le '+esc(D.maj)+'</p><div class="k">'+k.map(([l,v])=>'<div><b>'+esc(v??"—")+'</b>'+esc(l)+'</div>').join("")+'</div>'
+  +sec("À faire",(D.appels||[]).map(a=>'<div class="j"><b>'+esc(a.quand||"")+'</b>'+esc(a.nom)+' : '+esc(a.prochaine)+'</div>').join(""))
+  +sec("Objectifs de la semaine",(T.objectifs||[]).map(o=>'<div class="j"><b>'+esc(o.reel)+' / '+esc(o.objectif)+'</b>'+esc(o.etape)+'</div>').join(""))
+  +sec("Envois par jour",(T.envois||[]).slice(-7).map(e=>'<div class="j"><b>'+esc(e.jour)+'</b>'+esc(e.sms)+' SMS</div>').join(""))
+  +sec("Par métier",(T.metiers||[]).map(m=>'<div class="j"><b>'+esc(m.metier)+'</b>'+esc(m.contactes)+' contactés, '+esc(m.reponses)+' réponses · '+esc(m.verdict)+'</div>').join(""))
+  +sec("Journal",(T.journal||[]).slice(0,15).map(e=>'<div class="j"><b>'+esc(e.date)+'</b>'+esc(e.texte)+'</div>').join(""))
+  +sec("Refus récents (ne pas relancer)",(T.refus||[]).slice(0,10).map(r=>'<div class="j"><b>'+esc(r.date)+'</b>'+esc(r.nom)+' ('+esc(r.metier)+')</div>').join(""))
+  +(T.lien?'<p class="note" style="margin-top:16px"><a style="color:var(--gold)" href="'+esc(T.lien)+'">Tableau de bord complet (claude.ai) →</a></p>':"");
+}
+
+/* ---------- ACCUEIL ---------- */
+function go(id){const b=document.querySelector('nav button[data-p="'+id+'"]');if(b)b.click()}
+function renderHome(){
+  const done=sentCount(),c=D.tableau.chiffres||{},A=D.appels||[],auj=A.filter(a=>/aujourd/i.test(a.quand||"")).length;
+  const tile=(id,ic,t,big,txt,btn)=>'<button class="tile" type="button" data-go="'+id+'"><span class="ic">'+ic+'</span><span class="tt">'+t+'</span><span class="tb">'+big+'</span><span class="tx">'+txt+'</span><span class="tg">'+btn+' →</span></button>';
+  $("home").innerHTML='<h1 class="hh">Bonjour Cyril</h1><p class="note" style="font-size:.95rem">Ton appli de prospection. Choisis ce que tu veux faire :</p><div class="tiles">'
+  +tile("p-envoi","✉","SMS · "+esc(D.liste.jour||D.liste.titre),esc(done)+" / "+esc(D.liste.items.length)+" envoyés","Les prospects arrivent un par un, le message est déjà écrit. Tu envoies, tu passes au suivant.",done?"Continuer":"Commencer")
+  +tile("p-appels","📞","Plans d'appel",esc(A.length)+" clients"+(auj?" · "+auj+" à appeler aujourd'hui":""),"Pour chaque client : quoi dire, ses arguments, quoi répondre s'il dit non, et le bouton pour l'appeler.","Voir les clients")
+  +tile("p-tab","📊","Tableau de bord",esc(c.favorables??"—")+" oui · "+esc(c.ventes??0)+" client signé","Tes chiffres, ce qu'il reste à faire, les objectifs de la semaine et le journal.","Ouvrir")
+  +'</div>'+(D.listes&&D.listes.length>1?'<h2>Mes listes de SMS (100 par jour)</h2><div class="days big">'+daysHtml()+'</div>':'')+'<p class="note">Mis à jour le '+esc(D.maj)+'.</p>';
+  $("home").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));bindDays($("home"));
+}
+
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.removeAttribute("aria-current"));b.setAttribute("aria-current","page");
+  document.querySelectorAll(".pane").forEach(p=>p.classList.remove("on"));$(b.dataset.p).classList.add("on");if(b.dataset.p==="p-home")renderHome();window.scrollTo(0,0);$("toast").style.display="none"});
+
+load();
+}
+</script></body></html>
