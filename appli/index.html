@@ -50,6 +50,7 @@ nav button[aria-current]{color:var(--gold)}
 .j{border-bottom:1px solid var(--line);padding:8px 0;font-size:.88rem}.j b{color:var(--gold);font-weight:600;margin-right:6px}
 .lock{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;gap:12px;color:var(--mut)}
 textarea{width:100%;min-height:150px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:10px;font:14px/1.4 system-ui}
+.ul{margin:0;padding-left:18px;color:var(--mut);font-size:.9rem}.ul li{margin:4px 0}.ul b{color:var(--fg)}
 .note{font-size:.8rem;color:var(--mut);margin:8px 0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
@@ -165,29 +166,48 @@ function initEnvoi(){
 }
 
 /* ---------- APPELS ---------- */
-function renderCalls(){
-  const C=ls.get("awr_calls",{});const R=["Pas répondu","Rappeler","Oui","Non"];
-  const items=D.appels||[];
-  $("calls").innerHTML=(items.length?"":'<p class="note">Aucun appel prévu.</p>')+items.map((a,i)=>{
-    const st=C[a.nom];
-    return '<div class="call"><div class="when">'+esc(a.quand)+' · '+esc(a.etape)+'</div><b>'+esc(a.nom)+' ('+esc(a.commune)+')</b>'
-    +'<p><b>Métier :</b> '+esc(a.metier)+'</p><p><b>Dernier contact :</b> '+esc(a.derniere)+'</p><p><b>À faire :</b> '+esc(a.prochaine)+'</p><p><b>Offre :</b> '+esc(a.offre)+'</p>'
-    +(a.plan&&a.plan.length?'<p><b>Plan :</b></p><ul style="margin:0;padding-left:18px;color:var(--mut);font-size:.88rem">'+a.plan.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>':'')
+const R=["Pas répondu","Rappeler","Oui","Non"];
+const ul=x=>Array.isArray(x)&&x.length?'<ul class="ul">'+x.map(v=>'<li>'+(Array.isArray(v)?'<b>'+esc(v[0])+'</b> '+esc(v[1]):esc(v))+'</li>').join("")+'</ul>':"";
+const sec=(t,h)=>h?'<h2>'+t+'</h2>'+h:"";
+function renderCalls(open){
+  const C=ls.get("awr_calls",{});const items=D.appels||[];
+  if(open!=null){const a=items[open],f=a.fiche||{},st=C[a.nom];
+    $("calls").innerHTML='<button class="btn" id="cback" type="button">← Tous les clients</button>'
+    +'<div class="call" style="margin-top:10px"><div class="when">'+esc(a.quand||"")+' · '+esc(a.statut)+'</div><div class="name" style="font-size:1.3rem">'+esc(a.nom)+'</div>'
+    +'<p>'+esc(a.metier)+' · '+esc(a.commune)+'</p><p><b>À faire :</b> '+esc(a.prochaine)+'</p>'
     +'<div class="res">'+(a.tel?'<a href="tel:'+esc(a.tel.replace(/\s/g,""))+'">📞 Appeler '+esc(a.tel)+'</a>':'<span class="note">Numéro dans le fichier</span>')
-    +R.map(r=>'<button type="button" data-n="'+i+'" data-r="'+r+'" aria-pressed="'+(st&&st.r===r&&st.d===today())+'">'+r+'</button>').join("")+'</div></div>'}).join("")
-    +'<p class="note">Le résultat de l\'appel part dans le bilan (onglet Envoi, fin de liste) ou ci-dessous.</p><button class="btn gold" id="cpyc" type="button">Copier les résultats d\'appels</button>';
-  $("calls").querySelectorAll("button[data-r]").forEach(b=>b.onclick=()=>{const a=items[b.dataset.n];const C=ls.get("awr_calls",{});C[a.nom]={r:b.dataset.r,d:today()};ls.set("awr_calls",C);renderCalls()});
+    +(a.tel&&f.sms?'<a href="sms:'+esc(a.tel.replace(/\s/g,""))+'?body='+encodeURIComponent(f.sms)+'">✉ SMS de suivi</a>':'')+'</div>'
+    +'<div class="res">'+R.map(r=>'<button type="button" data-r="'+r+'" aria-pressed="'+(!!st&&st.r===r&&st.d===today())+'">'+r+'</button>').join("")+'</div></div>'
+    +sec("Attention",f.attention?'<p class="msg">'+esc(f.attention)+'</p>':"")
+    +sec("Pour ouvrir l'appel",f.accroche?'<p class="msg" style="color:var(--fg)">« '+esc(f.accroche)+' »</p>':"")
+    +sec("À savoir",a.a_savoir?'<p class="msg">'+esc(a.a_savoir)+'</p>':"")
+    +sec("Ses atouts",ul(f.atouts))+sec("Arguments",ul(f.arguments))+sec("Formules à proposer",ul(f.formules))
+    +sec("S'il dit…",ul(f.objections))+sec("À lui demander",ul(f.demander))
+    +sec("Pour conclure",f.conclure?'<p class="msg" style="color:var(--fg)">« '+esc(f.conclure)+' »</p>':"")
+    +sec("SMS de suivi",f.sms?'<p class="msg">'+esc(f.sms)+'</p>':"")
+    +sec("Historique",(a.journal||[]).map(e=>'<div class="j"><b>'+esc(e.date)+'</b>'+esc(e.texte)+'</div>').join(""));
+    $("cback").onclick=()=>{renderCalls();$("calls").scrollTop=0};
+    $("calls").querySelectorAll("button[data-r]").forEach(b=>b.onclick=()=>{const C=ls.get("awr_calls",{});C[a.nom]={r:b.dataset.r,d:today()};ls.set("awr_calls",C);renderCalls(open)});
+    $("calls").scrollTop=0;return}
+  $("calls").innerHTML='<h2 style="margin-top:4px">Plans d\'appel · '+items.length+' clients</h2>'+(items.length?"":'<p class="note">Aucun client en cours.</p>')+items.map((a,i)=>{const st=C[a.nom];
+    return '<button class="call" type="button" data-o="'+i+'" style="text-align:left;color:inherit;width:100%"><div class="when">'+esc(a.quand||"")+' · '+esc(a.statut)+(st&&st.d===today()?' · '+esc(st.r):'')+'</div><b>'+esc(a.nom)+' ('+esc(a.commune)+')</b><p>'+esc(a.prochaine)+'</p><p style="color:var(--gold)">Ouvrir le plan d\'appel →</p></button>'}).join("")
+    +'<button class="btn gold" id="cpyc" type="button">Copier les résultats d\'appels du jour</button>';
+  $("calls").querySelectorAll("button[data-o]").forEach(b=>b.onclick=()=>renderCalls(+b.dataset.o));
   $("cpyc").onclick=async()=>{const C=ls.get("awr_calls",{});const t="Appels du "+today()+" : "+Object.entries(C).filter(([k,v])=>v.d===today()).map(([k,v])=>k+" → "+v.r).join(" ; ");try{await navigator.clipboard.writeText(t);$("cpyc").textContent="Copié ✓"}catch(e){$("cpyc").textContent=t}};
 }
 
 /* ---------- TABLEAU ---------- */
 function renderTab(){
-  const c=D.tableau.chiffres||{};
-  const k=[["SMS envoyés",c.contactes],["Réponses",c.reponses],["Oui reçus",c.favorables],["Prospects en stock",D.tableau.stock],["Maquettes en ligne",c.maquettes_en_ligne],["Clients signés",c.ventes]];
+  const T=D.tableau,c=T.chiffres||{};
+  const k=[["SMS envoyés",c.contactes],["Réponses",c.reponses],["Oui reçus",c.favorables],["Prospects en stock",T.stock],["Maquettes en ligne",c.maquettes_en_ligne],["Clients signés",c.ventes]];
   $("tab").innerHTML='<p class="note">Mis à jour le '+esc(D.maj)+'</p><div class="k">'+k.map(([l,v])=>'<div><b>'+esc(v??"—")+'</b>'+esc(l)+'</div>').join("")+'</div>'
-  +'<h2>Envois par jour</h2>'+(D.tableau.envois||[]).slice(-7).map(e=>'<div class="j"><b>'+esc(e.jour)+'</b>'+esc(e.sms)+' SMS</div>').join("")
-  +'<h2>Journal</h2>'+(D.tableau.journal||[]).slice(0,12).map(e=>'<div class="j"><b>'+esc(e.date)+'</b>'+esc(e.texte)+'</div>').join("")
-  +(D.tableau.lien?'<p class="note" style="margin-top:16px"><a style="color:var(--gold)" href="'+esc(D.tableau.lien)+'">Tableau de bord complet →</a></p>':"");
+  +sec("À faire",(D.appels||[]).map(a=>'<div class="j"><b>'+esc(a.quand||"")+'</b>'+esc(a.nom)+' : '+esc(a.prochaine)+'</div>').join(""))
+  +sec("Objectifs de la semaine",(T.objectifs||[]).map(o=>'<div class="j"><b>'+esc(o.reel)+' / '+esc(o.objectif)+'</b>'+esc(o.etape)+'</div>').join(""))
+  +sec("Envois par jour",(T.envois||[]).slice(-7).map(e=>'<div class="j"><b>'+esc(e.jour)+'</b>'+esc(e.sms)+' SMS</div>').join(""))
+  +sec("Par métier",(T.metiers||[]).map(m=>'<div class="j"><b>'+esc(m.metier)+'</b>'+esc(m.contactes)+' contactés, '+esc(m.reponses)+' réponses · '+esc(m.verdict)+'</div>').join(""))
+  +sec("Journal",(T.journal||[]).slice(0,15).map(e=>'<div class="j"><b>'+esc(e.date)+'</b>'+esc(e.texte)+'</div>').join(""))
+  +sec("Refus récents (ne pas relancer)",(T.refus||[]).slice(0,10).map(r=>'<div class="j"><b>'+esc(r.date)+'</b>'+esc(r.nom)+' ('+esc(r.metier)+')</div>').join(""))
+  +(T.lien?'<p class="note" style="margin-top:16px"><a style="color:var(--gold)" href="'+esc(T.lien)+'">Tableau de bord complet (claude.ai) →</a></p>':"");
 }
 
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
