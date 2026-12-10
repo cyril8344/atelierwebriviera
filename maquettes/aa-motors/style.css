@@ -248,3 +248,8 @@ section[hidden]{display:none}
 .tete.orange .btn.blanc{background:var(--encre);color:#fff}
 .etapes.orange li::before{color:var(--encre)}
 .porte.orange em{color:var(--encre)}
+/* 10/12 : en-tête = logo centré, menu ☰ à droite, plus de bouton Appeler en haut */
+header .in{display:grid;grid-template-columns:1fr auto 1fr;gap:12px}
+header .logo{grid-column:2;grid-row:1;justify-self:center}
+header .burger{grid-column:3;grid-row:1;justify-self:end;display:grid}
+@media(min-width:1000px){header .burger{display:grid}.nav-large{display:none}}
