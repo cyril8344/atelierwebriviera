@@ -52,6 +52,9 @@ nav button[aria-current]{color:var(--gold)}
 textarea{width:100%;min-height:150px;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:10px;font:14px/1.4 system-ui}
 .ul{margin:0;padding-left:18px;color:var(--mut);font-size:.9rem}.ul li{margin:4px 0}.ul b{color:var(--fg)}
 .note{font-size:.8rem;color:var(--mut);margin:8px 0}
+#sync{position:fixed;top:calc(6px + env(safe-area-inset-top));right:10px;font-size:.72rem;color:var(--mut);background:#0e1626cc;padding:2px 8px;border-radius:99px;z-index:5}#sync.ok{color:var(--ok)}#sync.wait{color:var(--gold)}
+.mbox{border:1px solid var(--gold);border-radius:14px;padding:12px 14px;margin:10px 0;font-size:.92rem}.mbox b{color:var(--gold)}
+textarea.sm{min-height:70px}
 
 /* ---- Ordinateur ---- */
 .pc{display:none}#queue{display:none}
@@ -130,6 +133,7 @@ textarea{width:100%;min-height:150px;background:var(--card);color:var(--fg);bord
 <section class="pane" id="p-tab"><main id="tab"></main></section>
 
 <nav id="nav" hidden><button type="button" aria-current="page" data-p="p-home">🏠 Accueil</button><button type="button" data-p="p-envoi">✉ SMS du jour</button><button type="button" data-p="p-appels">📞 Plans d'appel</button><button type="button" data-p="p-tab">📊 Tableau de bord</button></nav>
+<div id="sync" hidden></div>
 <div class="toast" id="toast"><span><b>✓</b> <span id="tt"></span></span><button id="undo" type="button">Annuler</button></div>
 
 <script>
@@ -140,6 +144,40 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.par
 const b64=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
 
 let D,L=[],S,pending=null,lastAct=null,tm;
+/* ---------- SYNCHRO (feuille Google « Appli prospection – synchro ») ---------- */
+const SYNC_URL="";
+const APP=innerWidth>=900?"PC":"Téléphone";
+let shownI=-1,TOK=null,REM={statuts:[],messages:[]},syncT=null,syncing=false,lastOk=null;
+const out=()=>ls.get("awr_out",[]);
+function ev(o){if(!SYNC_URL)return;o.ts=Date.now();const q=out();q.push(o);ls.set("awr_out",q);syncStat();clearTimeout(syncT);syncT=setTimeout(push,1200)}
+async function push(){if(!SYNC_URL||!TOK||syncing)return;const q=out();if(!q.length){syncStat();return}syncing=true;
+  try{const r=await fetch(SYNC_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({t:TOK,app:APP,ev:q})});const j=await r.json();
+    if(j&&j.ok!=null){ls.set("awr_out",out().slice(q.length));lastOk=new Date()}}catch(e){}
+  syncing=false;syncStat()}
+async function pull(){if(!SYNC_URL||!TOK)return false;
+  try{const r=await fetch(SYNC_URL+"?t="+TOK+"&_="+Date.now());const j=await r.json();if(!j||!j.statuts)return false;REM=j;ls.set("awr_rem",j);lastOk=new Date();syncStat();return true}catch(e){syncStat();return false}}
+function syncStat(){const el=$("sync");if(!el)return;if(!SYNC_URL){el.hidden=true;return}el.hidden=false;const n=out().length;
+  if(n){el.className="wait";el.textContent="⟳ "+n+" en attente"}else if(lastOk){el.className="ok";el.textContent="✓ Synchro "+lastOk.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}else{el.className="";el.textContent="Hors ligne"}}
+/* Rejoue la feuille + ce qui n'est pas encore parti : même état sur PC et téléphone */
+function rows(){const r=(REM.statuts||[]).map(x=>({type:x[2],liste:x[3],i:x[4]===""?null:+x[4],nom:x[5],r:x[6],note:x[7],date:x[0]}));
+  return r.concat(out().map(x=>Object.assign({date:new Date(x.ts).toLocaleString("fr-FR")},x)))}
+function dm(s){const m=String(s||"").match(/(\d{1,2})\/(\d{1,2})/);return m?(+m[1])+"/"+(+m[2]):""}
+function applyRemote(){if(!SYNC_URL||!D)return;const all=rows();
+  (D.listes||[D.liste]).forEach(x=>{const key="awr_s_"+x.id,st0=ls.get(key,{i:0,st:{},t0:null,n:0,tlast:null});const evs=all.filter(e=>e.type==="sms"&&e.liste===x.id);
+    if(!evs.length)return;const st={};evs.forEach(e=>{if(e.i==null)return;if(e.r==="annule")delete st[e.i];else st[e.i]=e.r});st0.st=st;ls.set(key,st0);if(x.id===D.liste.id)S=st0});
+  const C=ls.get("awr_calls",{});all.filter(e=>e.type==="appel").forEach(e=>C[e.nom]={r:e.r,d:dm(e.date)});ls.set("awr_calls",C)}
+function notesDe(nom){return rows().filter(e=>e.type==="note"&&e.nom===nom)}
+function msgs(pour){return (REM.messages||[]).filter(m=>(m[3]||"oui").toLowerCase()!=="non"&&(m[1]||"")===(pour||"")&&m[2])}
+function migrate(){/* envoie une seule fois ce qui était déjà coché avant la synchro */
+  if(!SYNC_URL||ls.get("awr_mig",0))return;(D.listes||[D.liste]).forEach(x=>{const st=ls.get("awr_s_"+x.id,{st:{}}).st||{};for(const i in st)ev({type:"sms",liste:x.id,i:+i,nom:(x.items[i]||{}).n,r:st[i]})});
+  const C=ls.get("awr_calls",{});for(const n in C)ev({type:"appel",nom:n,r:C[n].r});ls.set("awr_mig",1)}
+async function syncInit(){if(!SYNC_URL)return;syncStat();migrate();await push();
+  if(await pull()){applyRemote();refreshAll()}
+  setInterval(async()=>{if(document.visibilityState!=="visible")return;await push();if(await pull()){applyRemote();refreshAll()}},60000);
+  addEventListener("online",push);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")push()})}
+function refreshAll(){const cur=shownI;S.i=0;while(S.i<L.length&&S.st[S.i])S.i++;if(S.i!==cur||!L[S.i])show();else{const d=sentCount();$("cnt").textContent=d+" / "+L.length;$("prog").style.width=(L.length?d/L.length*100:0)+"%";renderQueue()}
+  if(!$("calls").querySelector("#cback"))renderCalls();if($("p-home").classList.contains("on"))renderHome();if(D.listes&&D.listes.length>1){$("days").innerHTML=daysHtml();bindDays($("days"))}}
+
 function lock(m){$("lockmsg").textContent=m}
 
 async function load(){
@@ -152,11 +190,13 @@ async function load(){
     const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:raw.slice(0,12)},key,raw.slice(12));
     D=JSON.parse(new TextDecoder().decode(plain));
   }catch(e){lock("Impossible d'ouvrir les données (clé ou connexion). Rouvre le lien complet.");return}
+  try{const h=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode("awr-sync:"+k)));TOK=[...h].map(b=>b.toString(16).padStart(2,"0")).join("")}catch(e){}
   $("lock").remove();$("nav").hidden=false;$("p-home").classList.add("on");
   if(D.listes&&D.listes.length){const cur=ls.get("awr_cur",null);D.liste=D.listes.find(x=>x.id===cur)||D.listes[0]}
   L=D.liste.items;
   S=ls.get("awr_s_"+D.liste.id,{i:0,st:{},t0:null,n:0,tlast:null});
-  initEnvoi();renderCalls();renderTab();renderHome();
+  if(SYNC_URL){REM=ls.get("awr_rem",REM);applyRemote();S=ls.get("awr_s_"+D.liste.id,S)}
+  initEnvoi();renderCalls();renderTab();renderHome();syncInit();
   if(ls.get("awr_go",0)){ls.set("awr_go",0);go("p-envoi")}
 }
 
@@ -170,7 +210,7 @@ function show(){
   if(S.t0&&S.n>1){const s=(S.tlast-S.t0)/1000/(S.n-1);$("rate").textContent="Rythme : "+Math.round(s)+" s / SMS";
     const left=L.length-Object.keys(S.st).length;$("eta").textContent=left>0?"Fin dans ~"+Math.max(1,Math.ceil(left*s/60))+" min":""}
   while(S.i<L.length&&S.st[S.i])S.i++;
-  const p=L[S.i];
+  const p=L[S.i];shownI=S.i;
   if(!p){endScreen();return}
   $("sendmain").querySelector(".card").hidden=false;$("next").hidden=false;$("endbox").hidden=true;$("dock").hidden=false;
   $("job").textContent=p.j;$("name").textContent=p.n;$("ville").textContent=p.c;$("tel").textContent=p.t;$("msg").textContent=msg(p);
@@ -182,10 +222,10 @@ function show(){
 function endScreen(){
   $("dock").hidden=true;$("sendmain").querySelector(".card").hidden=true;$("next").hidden=true;
   const m=$("endbox");m.hidden=false;const bil=bilan();
-  m.innerHTML='<div class="card"><div class="name">Liste terminée</div><p class="msg">'+sentCount()+' envoyés sur '+L.length+'. Copie le bilan et colle-le dans le projet : je mets le fichier à jour.</p></div>'
+  m.innerHTML='<div class="card"><div class="name">Liste terminée</div><p class="msg">'+sentCount()+' envoyés sur '+L.length+'. '+(SYNC_URL?'Tout est déjà synchronisé, rien à copier.':'Copie le bilan et colle-le dans le projet : je mets le fichier à jour.')+'</p></div>'
    +'<h2>Bilan</h2><textarea id="bil" readonly>'+esc(bil)+'</textarea><div class="res" style="margin-top:10px"><button class="btn gold" id="cpy" type="button">Copier le bilan</button><button class="btn" id="reo" type="button">Revoir les passés</button></div>';
   $("cpy").onclick=()=>copy(bil,$("cpy"));
-  $("reo").onclick=()=>{for(const k in S.st)if(S.st[k]==="skip")delete S.st[k];S.i=0;save();show()};
+  $("reo").onclick=()=>{for(const k in S.st)if(S.st[k]==="skip"){ev({type:"sms",liste:D.liste.id,i:+k,nom:L[k].n,r:"annule"});delete S.st[k]}S.i=0;save();show()};
 }
 function bilan(){
   const by=t=>L.filter((p,i)=>S.st[i]===t);
@@ -200,7 +240,7 @@ function bilan(){
 function today(){const d=new Date();return d.getDate()+"/"+(d.getMonth()+1)}
 async function copy(t,btn){try{await navigator.clipboard.writeText(t);btn.textContent="Copié ✓"}catch(e){const a=$("bil");a.focus();a.select();btn.textContent="Sélectionné : copie-le"}}
 function toast(t,undoable){$("tt").textContent=t;$("undo").hidden=!undoable;$("toast").style.display="flex";clearTimeout(tm);tm=setTimeout(()=>$("toast").style.display="none",4500)}
-function mark(i,v){S.st[i]=v;lastAct=i;if(v==="ok"){const now=Date.now();if(!S.t0)S.t0=now;S.tlast=now;S.n++}save();show()}
+function mark(i,v){S.st[i]=v;lastAct=i;ev({type:"sms",liste:D.liste.id,i:i,nom:L[i].n,r:v});if(v==="ok"){const now=Date.now();if(!S.t0)S.t0=now;S.tlast=now;S.n++}save();show()}
 let step=1;
 function paintSteps(){["s1","s2","s3"].forEach((id,k)=>{const b=$(id);if(!b)return;b.classList.toggle("go",k+1===step);b.classList.toggle("did",k+1<step)})}
 async function clip(t){try{await navigator.clipboard.writeText(t);return true}catch(e){return false}}
@@ -231,10 +271,10 @@ function initEnvoi(){
   document.addEventListener("visibilitychange",()=>{
     if(document.visibilityState==="hidden"){if(pending!=null)hid=true;return}
     if(pending==null||!hid)return;const i=pending;pending=null;hid=false;mark(i,"ok");toast(L[i].n+" envoyé",true)});
-  $("undo").onclick=()=>{if(lastAct==null)return;if(S.st[lastAct]==="ok")S.n=Math.max(0,S.n-1);delete S.st[lastAct];S.i=lastAct;lastAct=null;save();$("toast").style.display="none";show()};
+  $("undo").onclick=()=>{if(lastAct==null)return;ev({type:"sms",liste:D.liste.id,i:lastAct,nom:L[lastAct].n,r:"annule"});if(S.st[lastAct]==="ok")S.n=Math.max(0,S.n-1);delete S.st[lastAct];S.i=lastAct;lastAct=null;save();$("toast").style.display="none";show()};
   $("skip").onclick=()=>{const i=S.i;mark(i,"skip");toast(L[i].n+" passé",true)};
   $("bad").onclick=()=>{const i=S.i;mark(i,"bad");toast(L[i].n+" : mauvais n°",true)};
-  $("back").onclick=()=>{let j=S.i-1;while(j>=0&&!S.st[j])j--;if(j<0)return;if(S.st[j]==="ok")S.n=Math.max(0,S.n-1);delete S.st[j];S.i=j;save();show()};
+  $("back").onclick=()=>{let j=S.i-1;while(j>=0&&!S.st[j])j--;if(j<0)return;ev({type:"sms",liste:D.liste.id,i:j,nom:L[j].n,r:"annule"});if(S.st[j]==="ok")S.n=Math.max(0,S.n-1);delete S.st[j];S.i=j;save();show()};
   show();
 }
 
@@ -251,6 +291,9 @@ function renderCalls(open){
     +'<div class="res">'+(a.tel?'<a href="tel:'+esc(a.tel.replace(/\s/g,""))+'">📞 Appeler '+esc(a.tel)+'</a>':'<span class="note">Numéro dans le fichier</span>')
     +(a.tel&&f.sms?'<a href="sms:'+esc(a.tel.replace(/\s/g,""))+'?body='+encodeURIComponent(f.sms)+'">✉ SMS de suivi</a>':'')+'</div>'
     +'<div class="res">'+R.map(r=>'<button type="button" data-r="'+r+'" aria-pressed="'+(!!st&&st.r===r&&st.d===today())+'">'+r+'</button>').join("")+'</div></div>'
+    +msgs(a.nom).map(m=>'<div class="mbox"><b>Claude · '+esc(m[0])+'</b><br>'+esc(m[2])+'</div>').join("")
+    +(SYNC_URL?'<h2>Ma note</h2><textarea class="sm" id="ntxt" placeholder="Ce qu\'il a dit, quand rappeler…"></textarea><div class="res"><button class="btn gold" id="nsave" type="button">Enregistrer la note</button></div>':'')
+    +sec("Mes notes",notesDe(a.nom).slice().reverse().map(e=>'<div class="j"><b>'+esc(dm(e.date))+'</b>'+esc(e.note)+'</div>').join(""))
     +sec("Attention",f.attention?'<p class="msg">'+esc(f.attention)+'</p>':"")
     +sec("Pour ouvrir l'appel",f.accroche?'<p class="msg" style="color:var(--fg)">« '+esc(f.accroche)+' »</p>':"")
     +sec("À savoir",a.a_savoir?'<p class="msg">'+esc(a.a_savoir)+'</p>':"")
@@ -260,7 +303,8 @@ function renderCalls(open){
     +sec("SMS de suivi",f.sms?'<p class="msg">'+esc(f.sms)+'</p>':"")
     +sec("Historique",(a.journal||[]).map(e=>'<div class="j"><b>'+esc(e.date)+'</b>'+esc(e.texte)+'</div>').join(""));
     $("cback").onclick=()=>{renderCalls();$("calls").scrollTop=0};
-    $("calls").querySelectorAll("button[data-r]").forEach(b=>b.onclick=()=>{const C=ls.get("awr_calls",{});C[a.nom]={r:b.dataset.r,d:today()};ls.set("awr_calls",C);renderCalls(open)});
+    $("calls").querySelectorAll("button[data-r]").forEach(b=>b.onclick=()=>{const C=ls.get("awr_calls",{});C[a.nom]={r:b.dataset.r,d:today()};ls.set("awr_calls",C);ev({type:"appel",nom:a.nom,r:b.dataset.r});renderCalls(open)});
+    if($("nsave"))$("nsave").onclick=()=>{const t=$("ntxt").value.trim();if(!t)return;ev({type:"note",nom:a.nom,note:t});toast("Note enregistrée",false);renderCalls(open)};
     $("calls").scrollTop=0;return}
   $("calls").innerHTML='<h2 style="margin-top:4px">Plans d\'appel · '+items.length+' clients</h2>'+(items.length?"":'<p class="note">Aucun client en cours.</p>')+'<div class="cgrid">'+items.map((a,i)=>{const st=C[a.nom];
     return '<button class="call" type="button" data-o="'+i+'" style="text-align:left;color:inherit;width:100%"><div class="when">'+esc(a.quand||"")+' · '+esc(a.statut)+(st&&st.d===today()?' · '+esc(st.r):'')+'</div><b>'+esc(a.nom)+' ('+esc(a.commune)+')</b><p>'+esc(a.prochaine)+'</p><p style="color:var(--gold)">Ouvrir le plan d\'appel →</p></button>'}).join("")+'</div>'
@@ -292,8 +336,11 @@ function renderHome(){
   +tile("p-envoi","✉","SMS · "+esc(D.liste.jour||D.liste.titre),esc(done)+" / "+esc(D.liste.items.length)+" envoyés","Les prospects arrivent un par un, le message est déjà écrit. Tu envoies, tu passes au suivant.",done?"Continuer":"Commencer")
   +tile("p-appels","📞","Plans d'appel",esc(A.length)+" clients"+(auj?" · "+auj+" à appeler aujourd'hui":""),"Pour chaque client : quoi dire, ses arguments, quoi répondre s'il dit non, et le bouton pour l'appeler.","Voir les clients")
   +tile("p-tab","📊","Tableau de bord",esc(c.favorables??"—")+" oui · "+esc(c.ventes??0)+" client signé","Tes chiffres, ce qu'il reste à faire, les objectifs de la semaine et le journal.","Ouvrir")
-  +'</div>'+(D.listes&&D.listes.length>1?'<h2>Mes listes de SMS (100 par jour)</h2><div class="days big">'+daysHtml()+'</div>':'')+'<p class="note">Mis à jour le '+esc(D.maj)+'.</p>';
+  +'</div>'+msgs("").slice(-3).reverse().map(m=>'<div class="mbox"><b>Message de Claude · '+esc(m[0])+'</b><br>'+esc(m[2])+'</div>').join("")
+  +(SYNC_URL?'<h2>Note rapide pour Claude</h2><textarea class="sm" id="qnote" placeholder="Ex. : Intimage a rappelé, veut un devis"></textarea><div class="res"><button class="btn gold" id="qsave" type="button">Envoyer à Claude</button></div>':'')
+  +(D.listes&&D.listes.length>1?'<h2>Mes listes de SMS (100 par jour)</h2><div class="days big">'+daysHtml()+'</div>':'')+'<p class="note">Mis à jour le '+esc(D.maj)+'.</p>';
   $("home").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));bindDays($("home"));
+  if($("qsave"))$("qsave").onclick=()=>{const t=$("qnote").value.trim();if(!t)return;ev({type:"note",nom:"",note:t});$("qnote").value="";toast("Note envoyée",false)};
 }
 
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
