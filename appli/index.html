@@ -61,10 +61,10 @@ textarea{width:100%;min-height:150px;background:var(--card);color:var(--fg);bord
  nav{order:-1;grid-row:1;display:flex;gap:4px;border:0;border-bottom:1px solid var(--line);padding:10px 24px}
  nav button{padding:10px 18px;border-radius:10px;font-size:1rem}nav button[aria-current]{background:#d8ab5222}
  .pane{grid-row:2}
- #p-envoi.on{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:24px;padding:0 24px}
+ #p-envoi.on{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:24px;align-content:start;padding:0 24px}
  #p-envoi header{grid-column:1/-1;padding:16px 0 8px}
- #sendmain{grid-column:1;padding:8px 0}#dock{grid-column:1;padding:0 0 20px}
- #queue{display:block;grid-column:2;grid-row:2/4;overflow:auto;padding:8px 0 20px}
+ #sendmain{grid-column:1;padding:8px 0;overflow:visible;flex:none}#dock{grid-column:1;padding:0 0 20px}
+ #queue{display:block;grid-column:2;grid-row:2/4;overflow:auto;max-height:calc(100vh - 220px);padding:8px 0 20px}
  .pc{display:flex}.mob{display:none!important}
  .name{font-size:1.9rem}.msg{font-size:1rem}
  #calls,#tab{padding:16px 24px}
@@ -79,13 +79,26 @@ textarea{width:100%;min-height:150px;background:var(--card);color:var(--fg);bord
 .step.go{background:var(--gold);color:#0e1626;border-color:var(--gold)}.step.did{border-color:var(--ok);color:var(--ok)}
 .step kbd,.sub kbd{margin-left:auto;font:600 .75rem system-ui;border:1px solid currentColor;border-radius:6px;padding:2px 6px;opacity:.7}
 .hint{color:var(--mut);font-size:.82rem;margin:4px 0 0}.hint a{color:var(--gold)}
+.hh{font-size:1.7rem;color:var(--fg);margin:8px 0 4px}
+.tiles{display:grid;gap:12px;margin:14px 0}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;color:var(--fg)}
+.tile:hover{border-color:var(--gold)}.tile .ic{font-size:1.8rem}.tile .tt{font-size:1.3rem;font-weight:800}.tile .tb{color:var(--gold);font-weight:700}.tile .tx{color:var(--mut);font-size:.92rem}.tile .tg{margin-top:6px;background:var(--gold);color:#0e1626;border-radius:10px;padding:10px 16px;font-weight:800}
+#home{padding:16px}
+@media (min-width:900px){.tiles{grid-template-columns:repeat(3,1fr)}#home{padding:24px}.hh{font-size:2.2rem}}
+@media (max-width:899px){nav{grid-template-columns:repeat(4,1fr)}nav button{font-size:.72rem}}
+.days{display:flex;gap:8px;overflow-x:auto;margin-bottom:10px}
+.day{flex:1 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:12px;padding:8px 12px;font-size:.85rem}
+.day span{color:var(--mut);font-size:.78rem}.day.on{border-color:var(--gold);background:#d8ab5222}.day.on b{color:var(--gold)}
+.days.big .day{padding:14px 16px;font-size:1rem}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 
 <div class="lock" id="lock"><b style="color:var(--fg)">Appli privée</b><span id="lockmsg">Chargement…</span></div>
 
+<section class="pane" id="p-home"><main id="home"></main></section>
 <section class="pane" id="p-envoi">
  <header>
+  <div class="days" id="days"></div>
   <div class="row"><h1 id="ltitle">Liste du jour</h1><span class="big" id="cnt">0 / 0</span></div>
   <div class="bar"><i id="prog" style="width:0"></i></div>
   <div class="stats"><span id="rate"></span><span id="eta"></span></div>
@@ -116,7 +129,7 @@ textarea{width:100%;min-height:150px;background:var(--card);color:var(--fg);bord
 <section class="pane" id="p-appels"><main id="calls"></main></section>
 <section class="pane" id="p-tab"><main id="tab"></main></section>
 
-<nav id="nav" hidden><button type="button" aria-current="page" data-p="p-envoi">✉ Envoi</button><button type="button" data-p="p-appels">📞 Appels</button><button type="button" data-p="p-tab">📊 Tableau</button></nav>
+<nav id="nav" hidden><button type="button" aria-current="page" data-p="p-home">🏠 Accueil</button><button type="button" data-p="p-envoi">✉ SMS du jour</button><button type="button" data-p="p-appels">📞 Plans d'appel</button><button type="button" data-p="p-tab">📊 Tableau de bord</button></nav>
 <div class="toast" id="toast"><span><b>✓</b> <span id="tt"></span></span><button id="undo" type="button">Annuler</button></div>
 
 <script>
@@ -139,10 +152,12 @@ async function load(){
     const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:raw.slice(0,12)},key,raw.slice(12));
     D=JSON.parse(new TextDecoder().decode(plain));
   }catch(e){lock("Impossible d'ouvrir les données (clé ou connexion). Rouvre le lien complet.");return}
-  $("lock").remove();$("nav").hidden=false;$("p-envoi").classList.add("on");
+  $("lock").remove();$("nav").hidden=false;$("p-home").classList.add("on");
+  if(D.listes&&D.listes.length){const cur=ls.get("awr_cur",null);D.liste=D.listes.find(x=>x.id===cur)||D.listes[0]}
   L=D.liste.items;
   S=ls.get("awr_s_"+D.liste.id,{i:0,st:{},t0:null,n:0,tlast:null});
-  initEnvoi();renderCalls();renderTab();
+  initEnvoi();renderCalls();renderTab();renderHome();
+  if(ls.get("awr_go",0)){ls.set("awr_go",0);go("p-envoi")}
 }
 
 /* ---------- ENVOI ---------- */
@@ -198,7 +213,12 @@ function pcNext(){const p=L[S.i];if(!p)return;
   else if(step===2){clip(msg(p));step=3;toast("Message copié",false)}
   else{const i=S.i;mark(i,"ok");toast(L[i].n+" envoyé",true);return}
   paintSteps()}
+function pick(id){ls.set("awr_cur",id);ls.set("awr_go",1);location.reload()}
+function daysHtml(){return (D.listes||[]).map(x=>{const st=ls.get("awr_s_"+x.id,{st:{}}),n=Object.values(st.st||{}).filter(v=>v==="ok").length;
+  return '<button type="button" class="day'+(x.id===D.liste.id?' on':'')+'" data-day="'+esc(x.id)+'"><b>'+esc(x.jour)+'</b><span>'+n+' / '+x.items.length+' envoyés</span></button>'}).join("")}
+function bindDays(root){root.querySelectorAll("[data-day]").forEach(b=>b.onclick=e=>{e.stopPropagation();if(b.dataset.day===D.liste.id){go("p-envoi");return}pick(b.dataset.day)})}
 function initEnvoi(){
+  if(D.listes&&D.listes.length>1){$("days").innerHTML=daysHtml();bindDays($("days"))}
   $("s1").onclick=()=>{step=1;pcNext()};$("s2").onclick=()=>{step=2;pcNext()};$("s3").onclick=()=>{step=3;pcNext()};
   document.addEventListener("keydown",e=>{if(!$("p-envoi").classList.contains("on")||e.target.closest("textarea,input")||e.ctrlKey||e.metaKey||e.altKey)return;
     if(e.key===" "){e.preventDefault();if(step<3)pcNext()}
@@ -263,9 +283,22 @@ function renderTab(){
   +(T.lien?'<p class="note" style="margin-top:16px"><a style="color:var(--gold)" href="'+esc(T.lien)+'">Tableau de bord complet (claude.ai) →</a></p>':"");
 }
 
+/* ---------- ACCUEIL ---------- */
+function go(id){const b=document.querySelector('nav button[data-p="'+id+'"]');if(b)b.click()}
+function renderHome(){
+  const done=sentCount(),c=D.tableau.chiffres||{},A=D.appels||[],auj=A.filter(a=>/aujourd/i.test(a.quand||"")).length;
+  const tile=(id,ic,t,big,txt,btn)=>'<button class="tile" type="button" data-go="'+id+'"><span class="ic">'+ic+'</span><span class="tt">'+t+'</span><span class="tb">'+big+'</span><span class="tx">'+txt+'</span><span class="tg">'+btn+' →</span></button>';
+  $("home").innerHTML='<h1 class="hh">Bonjour Cyril</h1><p class="note" style="font-size:.95rem">Ton appli de prospection. Choisis ce que tu veux faire :</p><div class="tiles">'
+  +tile("p-envoi","✉","SMS · "+esc(D.liste.jour||D.liste.titre),esc(done)+" / "+esc(D.liste.items.length)+" envoyés","Les prospects arrivent un par un, le message est déjà écrit. Tu envoies, tu passes au suivant.",done?"Continuer":"Commencer")
+  +tile("p-appels","📞","Plans d'appel",esc(A.length)+" clients"+(auj?" · "+auj+" à appeler aujourd'hui":""),"Pour chaque client : quoi dire, ses arguments, quoi répondre s'il dit non, et le bouton pour l'appeler.","Voir les clients")
+  +tile("p-tab","📊","Tableau de bord",esc(c.favorables??"—")+" oui · "+esc(c.ventes??0)+" client signé","Tes chiffres, ce qu'il reste à faire, les objectifs de la semaine et le journal.","Ouvrir")
+  +'</div>'+(D.listes&&D.listes.length>1?'<h2>Mes listes de SMS (100 par jour)</h2><div class="days big">'+daysHtml()+'</div>':'')+'<p class="note">Mis à jour le '+esc(D.maj)+'.</p>';
+  $("home").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));bindDays($("home"));
+}
+
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll("nav button").forEach(x=>x.removeAttribute("aria-current"));b.setAttribute("aria-current","page");
-  document.querySelectorAll(".pane").forEach(p=>p.classList.remove("on"));$(b.dataset.p).classList.add("on");$("toast").style.display="none"});
+  document.querySelectorAll(".pane").forEach(p=>p.classList.remove("on"));$(b.dataset.p).classList.add("on");if(b.dataset.p==="p-home")renderHome();window.scrollTo(0,0);$("toast").style.display="none"});
 
 load();
 }
