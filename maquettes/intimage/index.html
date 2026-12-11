@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>INTIMAGE · Photographe portraitiste à Fréjus</title>
 <meta name="claude:search" content="Maquette de site pour un photographe portraitiste : grande photo noir et blanc, portfolio qui défile sur le côté, séances et tarifs, studio, déroulé d'une séance, avis, formulaire de devis et questions fréquentes. Style éditorial noir, blanc et vert d'eau, comme un magazine de mode.">
+<meta name="color-scheme" content="light only">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Photographe portraitiste à Fréjus : portraits en noir et blanc, familles, mariages, boudoir. Studio rue Saint-François-de-Paule, séances à Saint-Raphaël et sur la Côte d'Azur.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,8 +14,8 @@
    PICTURE: le portrait plein écran, puis le portfolio qui défile comme une planche contact.
    COLOUR: encre #0e0e0e, papier #f5f3ef, vert d'eau profond #1d5b57 en accent.
    TYPE: Bodoni Moda (titres éditoriaux) + Manrope. LAYOUT: bandes pleine largeur, contenu 1200px. */
-:root{color-scheme:light dark;--ink:#0e0e0e;--paper:#f5f3ef;--acc:#1d5b57;--acc2:#8fc4bd;--mut:#6b6862;--line:#dcd8d0;--bg:light-dark(var(--paper),#0e0e0e);--tx:light-dark(var(--ink),#efede8);--card:light-dark(#fff,#181818);--ln:light-dark(var(--line),#2a2a2a);--mt:light-dark(var(--mut),#a19d96)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--ink:#0e0e0e;--paper:#f5f3ef;--acc:#1d5b57;--acc2:#8fc4bd;--mut:#6b6862;--line:#dcd8d0;--bg:var(--paper);--tx:var(--ink);--card:#fff;--ln:var(--line);--mt:var(--mut)}
+:root,:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
@@ -26,8 +27,6 @@ h1,h2,h3{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;line-height:1.0
 h2{font-size:clamp(32px,5vw,52px)}
 h3{font-size:24px}
 .eyebrow{font-size:14px;font-weight:600;color:var(--acc);margin:0 0 12px}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .eyebrow{color:var(--acc2)}}
-:root[data-theme=dark] .eyebrow{color:var(--acc2)}
 .lead{font-size:18px;color:var(--mt);max-width:60ch}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px Manrope,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer}
 .btn.pri{background:var(--acc);color:#fff}
@@ -90,8 +89,6 @@ header{position:sticky;top:0;z-index:20;background:rgba(14,14,14,.92);backdrop-f
 .offer .price small{font:500 14px Manrope;color:var(--mt)}
 .offer ul{margin:0;padding-left:18px;color:var(--mt);font-size:15px}
 .offer button{margin-top:auto;align-self:flex-start;background:none;border:0;padding:8px 0;font:600 15px Manrope;color:var(--acc);cursor:pointer;text-decoration:underline;text-underline-offset:4px;min-height:44px}
-:root[data-theme=dark] .offer button{color:var(--acc2)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .offer button{color:var(--acc2)}}
 
 /* Bandeau studio */
 .studio{position:relative;color:#fff;background:#111;min-height:440px;display:flex;align-items:center}
@@ -158,12 +155,36 @@ footer .logo{color:#fff}
 footer a{color:#fff}
 
 /* Barre mobile */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(14,14,14,.95)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:grid;grid-template-columns:1fr 1.4fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(14,14,14,.95)}
 .bar a{min-height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;text-decoration:none;color:#fff;border:1px solid #444}
 .bar a.r{background:var(--acc);border-color:var(--acc)}
 @media(max-width:899px){.hero .wrap{padding-bottom:96px}}
 @media(min-width:900px){.bar{display:none}footer{padding-bottom:44px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* VERSION CLAIRE */
+header{background:rgba(245,243,239,.95);color:var(--ink);border-bottom:1px solid var(--line)}
+.menu-btn{color:var(--ink)}.menu-btn span,.menu-btn span::before,.menu-btn span::after{background:var(--ink)}
+.drawer{background:var(--paper);color:var(--ink)}.drawer .close{color:var(--ink);border-color:var(--line)}
+.hero{background:var(--paper)}
+@media(min-width:900px){.hero{color:var(--ink)}.hero::after{background:linear-gradient(90deg,var(--paper) 38%,rgba(245,243,239,.6) 50%,rgba(245,243,239,0) 66%)}.hero h1 em{color:var(--acc)}.hero .btn.gho{color:var(--ink)}}
+.studio{background:#e9e5dd;color:var(--ink);min-height:0}
+.studio img{display:none}.studio::after{display:none}
+.studio .eyebrow{color:var(--acc)!important}.studio .zone span{border-color:var(--line)}
+.avis{background:#ecf3f2;color:var(--ink)}.avis .eyebrow{color:var(--acc)!important}.avis .btn.gho{color:var(--ink)}.avis .stars{color:var(--acc)}
+footer{background:#e9e5dd;color:var(--mut)}footer .logo,footer a{color:var(--ink)}#mentions p{border-color:var(--line)!important}
+.bar{background:rgba(245,243,239,.96);border-top:1px solid var(--line)}.bar a{color:var(--ink);border-color:var(--line)}.bar a.r{color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=dark]){color-scheme:light}}
+.sa{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center}
+.sa .note{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+.sa .note .score{font-size:56px;line-height:1}
+@media(max-width:760px){.sa{grid-template-columns:1fr}}
+.actus{--g:calc(max(5vw,18px) + max(0px,(100vw - 1200px)/2));display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px var(--g) 10px;scroll-padding:0 var(--g)}
+.actus article{scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.actus img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.actus article>div{padding:16px 18px 20px}.actus h3{margin:8px 0 6px;font-size:20px}.actus p{margin:0;font-size:15px}
+.actus .tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+@media(max-width:899px){.actus{grid-auto-columns:80%}}
 </style></head>
 <body>
 <div class="demo">Maquette gratuite préparée par Atelier Web Riviera · photos d'illustration, remplacées par les vôtres</div>
@@ -171,12 +192,12 @@ footer a{color:#fff}
 <header><div class="wrap hd">
  <button class="menu-btn" id="mb" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><span></span></button>
  <a class="logo" href="#top">INTIMAGE</a>
- <nav aria-label="Menu principal"><a href="#portfolio">Portfolio</a><a href="#seances">Séances et tarifs</a><a href="#studio">Le studio</a><a href="#avis">Avis</a><a href="#faq">Questions</a></nav>
+ <nav aria-label="Menu principal"><a href="#portfolio">Portfolio</a><a href="#seances">Séances et tarifs</a><a href="#studio">Le studio</a><a href="#actus">Actus</a></nav>
  <a class="btn pri" href="#devis">Devis gratuit</a>
 </div></header>
 <div class="drawer" id="dr" role="dialog" aria-label="Menu">
  <button class="close" type="button" id="dc">Fermer</button>
- <a href="#portfolio">Portfolio</a><a href="#seances">Séances et tarifs</a><a href="#studio">Le studio</a><a href="#avis">Avis</a><a href="#devis">Devis gratuit</a><a href="#faq">Questions</a>
+ <a href="#portfolio">Portfolio</a><a href="#seances">Séances et tarifs</a><a href="#studio">Le studio</a><a href="#actus">Actus</a><a href="#devis">Devis gratuit</a>
 </div>
 
 <main id="top">
@@ -208,27 +229,33 @@ footer a{color:#fff}
  </div>
 </section>
 
-<section class="studio" id="studio" aria-labelledby="st-t">
- <img src="photos/studio.jpg" alt="Éclairages de studio photo allumés" loading="lazy">
- <div class="wrap band">
-  <p class="eyebrow" style="color:var(--acc2)">Le studio</p>
-  <h2 id="st-t">Un studio au cœur de Fréjus</h2>
-  <p>Au 131 rue Saint-François-de-Paule, à deux pas du parking Agricola. Un lieu calme et confidentiel pour prendre le temps, avec la lumière maîtrisée du studio. Je me déplace aussi à domicile et en extérieur.</p>
-  <div class="zone" style="margin:18px 0 0"><span>Fréjus</span><span>Saint-Raphaël</span><span>Agay</span><span>Côte d'Azur</span></div>
-  <div class="addr"><a class="btn pri" href="https://www.google.com/maps/search/?api=1&amp;query=131%20rue%20Saint-Fran%C3%A7ois%20de%20Paule%2083600%20Fr%C3%A9jus">Itinéraire</a><span>131 rue Saint-François-de-Paule, 83600 Fréjus</span></div>
+<section class="band avis" id="studio" aria-labelledby="st-t">
+ <div class="wrap sa">
+  <div>
+   <p class="eyebrow">Le studio</p>
+   <h2 id="st-t">Un studio au cœur de Fréjus</h2>
+   <p>Au 131 rue Saint-François-de-Paule. Un lieu calme et confidentiel, avec la lumière maîtrisée du studio. Je me déplace aussi à domicile et en extérieur.</p>
+   <div class="zone" style="margin:16px 0 0"><span>Fréjus</span><span>Saint-Raphaël</span><span>Agay</span><span>Côte d'Azur</span></div>
+   <p style="margin-top:18px"><a class="btn gho" href="https://www.google.com/maps/search/?api=1&amp;query=131%20rue%20Saint-Fran%C3%A7ois%20de%20Paule%2083600%20Fr%C3%A9jus">Itinéraire</a></p>
+  </div>
+  <div class="note" id="avis">
+   <div class="score">4,9</div><div class="stars" aria-label="5 étoiles">★★★★★</div>
+   <p>Note moyenne sur 17 avis Google. Dans le vrai site, vos derniers avis s'affichent ici, mot pour mot.</p>
+   <p><a class="btn gho" href="https://g.page/r/CePAVX4E3hoDEBM/review">Lire les avis</a></p>
+  </div>
  </div>
 </section>
 
-
-<section class="band avis" id="avis" aria-labelledby="av-t">
- <div class="wrap avis-box">
-  <div><div class="score">4,9</div><div class="stars" aria-label="5 étoiles">★★★★★</div></div>
-  <div>
-   <p class="eyebrow" style="color:var(--acc2)">Avis Google</p>
-   <h2 id="av-t">Ils ont posé devant l'objectif</h2>
-   <p>Note moyenne de 4,9 sur 5, d'après 17 avis Google. Dans le vrai site, vos derniers avis s'affichent ici, recopiés mot pour mot.</p>
-   <p><a class="btn gho" href="https://g.page/r/CePAVX4E3hoDEBM/review">Lire les avis sur Google</a></p>
-  </div>
+<section class="band" id="actus" aria-labelledby="ac-t" style="padding-top:0">
+ <div class="wrap">
+  <p class="eyebrow">Actualités</p>
+  <h2 id="ac-t">Les nouvelles du studio</h2>
+  <p class="lead">Vous ajoutez une actu en 2 minutes depuis votre téléphone : une photo, deux lignes, c'est en ligne. <small>(Exemples pour la maquette.)</small></p>
+ </div>
+ <div class="actus">
+  <article><img src="photos/studio.jpg" alt="Éclairages du studio photo" loading="lazy"><div><span class="tag">Exemple d'actu</span><h3>Séances de fin d'année</h3><p>Portraits et familles : les créneaux des fêtes sont ouverts au studio.</p></div></article>
+  <article><img src="photos/p1.jpg" alt="Photo de la séance" loading="lazy"><div><span class="tag">Exemple d'actu</span><h3>Dernière séance en extérieur</h3><p>Quelques images d'une séance au bord de mer, entre Fréjus et Agay.</p></div></article>
+  <article><img src="photos/p8.jpg" alt="Photo restaurée" loading="lazy"><div><span class="tag">Exemple d'actu</span><h3>Restauration de photos anciennes</h3><p>Avant / après : une photo de famille abîmée, retrouvée comme neuve.</p></div></article>
  </div>
 </section>
 
@@ -240,7 +267,6 @@ footer a{color:#fff}
    <p class="lead">Choisissez la séance, une date et un lieu. Je vous réponds sous 24 h avec un devis adapté.</p>
    <div class="direct">
     <a href="tel:+33769908704"><span>Appeler</span><span>07 69 90 87 04</span></a>
-    <a href="sms:+33769908704"><span>Envoyer un SMS</span><span>07 69 90 87 04</span></a>
     <a href="mailto:contact@intimage.fr"><span>E-mail</span><span>contact@intimage.fr</span></a>
    </div>
   </div>
@@ -264,15 +290,6 @@ footer a{color:#fff}
 </section>
 
 
-<section class="band" id="faq" aria-labelledby="fq-t" style="padding-top:0">
- <div class="wrap"><div style="max-width:820px">
-  <p class="eyebrow">Questions fréquentes</p>
-  <h2 id="fq-t" style="margin-bottom:16px">Avant votre séance</h2>
-  <details><summary>Combien de temps à l'avance réserver ?</summary><p>Idéalement 2 à 4 semaines à l'avance, pour être sûr d'avoir votre date, surtout en haute saison.</p></details>
-  <details><summary>Quand vais-je recevoir mes photos ?</summary><p>Les images retouchées sont livrées sous 2 à 3 semaines dans une galerie privée sécurisée. Un aperçu peut être envoyé plus vite sur demande.</p></details>
-    <details><summary>La confidentialité est-elle garantie ?</summary><p>Oui. Toutes les séances sont confidentielles et aucune image n'est utilisée sans votre accord écrit.</p></details>
-   </div></div>
-</section>
 </main>
 
 <footer><div class="wrap cols">
@@ -282,7 +299,7 @@ footer a{color:#fff}
 </div>
 <div class="wrap" id="mentions"><p style="margin-top:26px;border-top:1px solid #2a2a2a;padding-top:18px">Mentions légales : Gilles Bonnaves, INTIMAGE, entrepreneur individuel, 131 rue Saint-François-de-Paule, 83600 Fréjus. SIREN, hébergeur et médiateur de la consommation complétés à la mise en ligne.</p></div></footer>
 
-<nav class="bar" aria-label="Contact rapide"><a href="tel:+33769908704">Appeler</a><a href="sms:+33769908704">SMS</a><a class="r" href="#devis">Devis gratuit</a></nav>
+<nav class="bar" aria-label="Contact rapide"><a href="tel:+33769908704">Appeler</a><a class="r" href="#devis">Devis gratuit</a></nav>
 
 <script>
 {
