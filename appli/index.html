@@ -192,7 +192,9 @@ async function load(){
   }catch(e){lock("Impossible d'ouvrir les données (clé ou connexion). Rouvre le lien complet.");return}
   try{const h=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode("awr-sync:"+k)));TOK=[...h].map(b=>b.toString(16).padStart(2,"0")).join("")}catch(e){}
   $("lock").remove();$("nav").hidden=false;$("p-home").classList.add("on");
-  if(D.listes&&D.listes.length){const cur=ls.get("awr_cur",null);D.liste=D.listes.find(x=>x.id===cur)||D.listes[0]}
+  if(D.listes&&D.listes.length){/* liste du jour par défaut ; le choix manuel ne vaut que pour la journée */
+    const tid=dayId(0),cur=ls.get("awr_cur",null),curOk=cur&&ls.get("awr_cur_d",null)===tid;
+    D.liste=(curOk&&D.listes.find(x=>x.id===cur))||D.listes.find(x=>x.id===tid)||D.listes.find(x=>ord(x.id)>ord(tid))||D.listes[D.listes.length-1]}
   L=D.liste.items;
   S=ls.get("awr_s_"+D.liste.id,{i:0,st:{},t0:null,n:0,tlast:null});
   if(SYNC_URL){REM=ls.get("awr_rem",REM);applyRemote();S=ls.get("awr_s_"+D.liste.id,S)}
@@ -253,9 +255,13 @@ function pcNext(){const p=L[S.i];if(!p)return;
   else if(step===2){clip(msg(p));step=3;toast("Message copié",false)}
   else{const i=S.i;mark(i,"ok");toast(L[i].n+" envoyé",true);return}
   paintSteps()}
-function pick(id){ls.set("awr_cur",id);ls.set("awr_go",1);location.reload()}
+function dayId(o){const d=new Date();d.setDate(d.getDate()+o);return "jour"+String(d.getDate()).padStart(2,"0")+String(d.getMonth()+1).padStart(2,"0")}
+function ord(id){return id.slice(6,8)+id.slice(4,6)}
+function jourLbl(x){const m=x.id.match(/^jour(\d\d)(\d\d)$/);const base=String(x.jour||"").replace(/^(Aujourd'hui|Demain)\s*/,"");
+  if(!m)return x.jour;const dd=m[1]+"/"+m[2];if(x.id===dayId(0))return "Aujourd'hui "+dd;if(x.id===dayId(1))return "Demain "+dd;if(ord(x.id)<ord(dayId(0)))return "Passée "+dd;return base||dd}
+function pick(id){ls.set("awr_cur",id);ls.set("awr_cur_d",dayId(0));ls.set("awr_go",1);location.reload()}
 function daysHtml(){return (D.listes||[]).map(x=>{const st=ls.get("awr_s_"+x.id,{st:{}}),n=Object.values(st.st||{}).filter(v=>v==="ok").length;
-  return '<button type="button" class="day'+(x.id===D.liste.id?' on':'')+'" data-day="'+esc(x.id)+'"><b>'+esc(x.jour)+'</b><span>'+n+' / '+x.items.length+' envoyés</span></button>'}).join("")}
+  return '<button type="button" class="day'+(x.id===D.liste.id?' on':'')+'" data-day="'+esc(x.id)+'"><b>'+esc(jourLbl(x))+'</b><span>'+n+' / '+x.items.length+' envoyés</span></button>'}).join("")}
 function bindDays(root){root.querySelectorAll("[data-day]").forEach(b=>b.onclick=e=>{e.stopPropagation();if(b.dataset.day===D.liste.id){go("p-envoi");return}pick(b.dataset.day)})}
 function initEnvoi(){
   if(D.listes&&D.listes.length>1){$("days").innerHTML=daysHtml();bindDays($("days"))}
@@ -333,7 +339,7 @@ function renderHome(){
   const done=sentCount(),c=D.tableau.chiffres||{},A=D.appels||[],auj=A.filter(a=>/aujourd/i.test(a.quand||"")).length;
   const tile=(id,ic,t,big,txt,btn)=>'<button class="tile" type="button" data-go="'+id+'"><span class="ic">'+ic+'</span><span class="tt">'+t+'</span><span class="tb">'+big+'</span><span class="tx">'+txt+'</span><span class="tg">'+btn+' →</span></button>';
   $("home").innerHTML='<h1 class="hh">Bonjour Cyril</h1><p class="note" style="font-size:.95rem">Ton appli de prospection. Choisis ce que tu veux faire :</p><div class="tiles">'
-  +tile("p-envoi","✉","SMS · "+esc(D.liste.jour||D.liste.titre),esc(done)+" / "+esc(D.liste.items.length)+" envoyés","Les prospects arrivent un par un, le message est déjà écrit. Tu envoies, tu passes au suivant.",done?"Continuer":"Commencer")
+  +tile("p-envoi","✉","SMS · "+esc(jourLbl(D.liste)),esc(done)+" / "+esc(D.liste.items.length)+" envoyés","Les prospects arrivent un par un, le message est déjà écrit. Tu envoies, tu passes au suivant.",done?"Continuer":"Commencer")
   +tile("p-appels","📞","Plans d'appel",esc(A.length)+" clients"+(auj?" · "+auj+" à appeler aujourd'hui":""),"Pour chaque client : quoi dire, ses arguments, quoi répondre s'il dit non, et le bouton pour l'appeler.","Voir les clients")
   +tile("p-tab","📊","Tableau de bord",esc(c.favorables??"—")+" oui · "+esc(c.ventes??0)+" client signé","Tes chiffres, ce qu'il reste à faire, les objectifs de la semaine et le journal.","Ouvrir")
   +'</div>'+msgs("").slice(-3).reverse().map(m=>'<div class="mbox"><b>Message de Claude · '+esc(m[0])+'</b><br>'+esc(m[2])+'</div>').join("")
