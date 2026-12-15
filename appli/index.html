@@ -75,6 +75,9 @@ textarea.sm{min-height:70px}
  .k{grid-template-columns:repeat(6,1fr)}
 }
 .cgrid{display:grid;gap:10px;margin-bottom:12px}.cgrid .call{margin:0}
+.pghead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}.pghead b{font-size:1.1rem;margin:0 6px}.pghead .btn[aria-pressed=true]{outline:2px solid currentColor}
+.pgframe{width:100%;height:calc(100vh - 150px);min-height:520px;border:1px solid var(--line);border-radius:12px;background:#fff}
+#calls:has(.pgframe){max-width:none}
 .q{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;font-size:.88rem;color:var(--mut)}
 .q.cur{background:var(--card);color:var(--fg);outline:1px solid var(--gold)}.q.ok{opacity:.45;text-decoration:line-through}
 .steps{flex-direction:column;gap:8px}
@@ -291,6 +294,15 @@ const sec=(t,h)=>h?'<h2>'+t+'</h2>'+h:"";
 function renderCalls(open){
   const C=ls.get("awr_calls",{});const items=D.appels||[];
   if(open!=null){const a=items[open],f=a.fiche||{},st=C[a.nom];
+    if(a.page){
+      $("calls").innerHTML='<div class="pghead"><button class="btn" id="cback" type="button">← Clients</button><b>'+esc(a.nom)+'</b>'
+      +(a.tel?'<a class="btn" href="tel:'+esc(a.tel.replace(/\s/g,""))+'">📞 '+esc(a.tel)+'</a>':'')
+      +R.map(r=>'<button type="button" class="btn" data-r="'+r+'" aria-pressed="'+(!!st&&st.r===r&&st.d===today())+'">'+r+'</button>').join("")+'</div>'
+      +'<iframe class="pgframe" title="Plan d\'appel '+esc(a.nom)+'"></iframe>';
+      $("calls").querySelector("iframe").srcdoc=a.page;
+      $("cback").onclick=()=>{renderCalls();$("calls").scrollTop=0};
+      $("calls").querySelectorAll("button[data-r]").forEach(b=>b.onclick=()=>{const C=ls.get("awr_calls",{});C[a.nom]={r:b.dataset.r,d:today()};ls.set("awr_calls",C);ev({type:"appel",nom:a.nom,r:b.dataset.r});renderCalls(open)});
+      $("calls").scrollTop=0;return}
     $("calls").innerHTML='<button class="btn" id="cback" type="button">← Tous les clients</button>'
     +'<div class="call" style="margin-top:10px"><div class="when">'+esc(a.quand||"")+' · '+esc(a.statut)+'</div><div class="name" style="font-size:1.3rem">'+esc(a.nom)+'</div>'
     +'<p>'+esc(a.metier)+' · '+esc(a.commune)+'</p><p><b>À faire :</b> '+esc(a.prochaine)+'</p>'
