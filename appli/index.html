@@ -166,13 +166,13 @@ function rows(){const r=(REM.statuts||[]).map(x=>({type:x[2],liste:x[3],i:x[4]==
   return r.concat(out().map(x=>Object.assign({date:new Date(x.ts).toLocaleString("fr-FR")},x)))}
 function dm(s){const m=String(s||"").match(/(\d{1,2})\/(\d{1,2})/);return m?(+m[1])+"/"+(+m[2]):""}
 function applyRemote(){if(!SYNC_URL||!D)return;const all=rows();
-  (D.listes||[D.liste]).forEach(x=>{const key="awr_s_"+x.id,st0=ls.get(key,{i:0,st:{},t0:null,n:0,tlast:null});const evs=all.filter(e=>e.type==="sms"&&e.liste===x.id);
+  (D.listes||[D.liste]).forEach(x=>{const key=sk(x),st0=ls.get(key,{i:0,st:{},t0:null,n:0,tlast:null});const evs=all.filter(e=>e.type==="sms"&&e.liste===x.id);
     if(!evs.length)return;const st={};evs.forEach(e=>{if(e.i==null)return;if(e.r==="annule")delete st[e.i];else st[e.i]=e.r});st0.st=st;ls.set(key,st0);if(x.id===D.liste.id)S=st0});
   const C=ls.get("awr_calls",{});all.filter(e=>e.type==="appel").forEach(e=>C[e.nom]={r:e.r,d:dm(e.date)});ls.set("awr_calls",C)}
 function notesDe(nom){return rows().filter(e=>e.type==="note"&&e.nom===nom)}
 function msgs(pour){return (REM.messages||[]).filter(m=>(m[3]||"oui").toLowerCase()!=="non"&&(m[1]||"")===(pour||"")&&m[2])}
 function migrate(){/* envoie une seule fois ce qui était déjà coché avant la synchro */
-  if(!SYNC_URL||ls.get("awr_mig",0))return;(D.listes||[D.liste]).forEach(x=>{const st=ls.get("awr_s_"+x.id,{st:{}}).st||{};for(const i in st)ev({type:"sms",liste:x.id,i:+i,nom:(x.items[i]||{}).n,r:st[i]})});
+  if(!SYNC_URL||ls.get("awr_mig",0))return;(D.listes||[D.liste]).forEach(x=>{const st=ls.get(sk(x),{st:{}}).st||{};for(const i in st)ev({type:"sms",liste:x.id,i:+i,nom:(x.items[i]||{}).n,r:st[i]})});
   const C=ls.get("awr_calls",{});for(const n in C)ev({type:"appel",nom:n,r:C[n].r});ls.set("awr_mig",1)}
 async function syncInit(){if(!SYNC_URL)return;syncStat();migrate();await push();
   if(await pull()){applyRemote();refreshAll()}
@@ -199,8 +199,8 @@ async function load(){
     const tid=dayId(0),cur=ls.get("awr_cur",null),curOk=cur&&ls.get("awr_cur_d",null)===tid;
     D.liste=(curOk&&D.listes.find(x=>x.id===cur))||D.listes.find(x=>x.id===tid)||D.listes.find(x=>ord(x.id)>ord(tid))||D.listes[D.listes.length-1]}
   L=D.liste.items;
-  S=ls.get("awr_s_"+D.liste.id,{i:0,st:{},t0:null,n:0,tlast:null});
-  if(SYNC_URL){REM=ls.get("awr_rem",REM);applyRemote();S=ls.get("awr_s_"+D.liste.id,S)}
+  S=ls.get(sk(D.liste),{i:0,st:{},t0:null,n:0,tlast:null});
+  if(SYNC_URL){REM=ls.get("awr_rem",REM);applyRemote();S=ls.get(sk(D.liste),S)}
   initEnvoi();renderCalls();renderTab();renderHome();syncInit();
   if(ls.get("awr_go",0)){ls.set("awr_go",0);go("p-envoi")}
 }
@@ -208,7 +208,7 @@ async function load(){
 /* ---------- ENVOI ---------- */
 function msg(p){return p.m}
 function sentCount(){return Object.values(S.st).filter(v=>v==="ok").length}
-function save(){ls.set("awr_s_"+D.liste.id,S)}
+function save(){ls.set(sk(D.liste),S)}
 function show(){
   $("ltitle").textContent=D.liste.titre;
   const done=sentCount();$("cnt").textContent=done+" / "+L.length;$("prog").style.width=(L.length?done/L.length*100:0)+"%";
@@ -260,10 +260,11 @@ function pcNext(){const p=L[S.i];if(!p)return;
   paintSteps()}
 function dayId(o){const d=new Date();d.setDate(d.getDate()+o);return "jour"+String(d.getDate()).padStart(2,"0")+String(d.getMonth()+1).padStart(2,"0")}
 function ord(id){return id.slice(6,8)+id.slice(4,6)}
+function sk(x){return "awr_s_"+x.id+(x.v?"_"+x.v:"")}
 function jourLbl(x){const m=x.id.match(/^jour(\d\d)(\d\d)$/);const base=String(x.jour||"").replace(/^(Aujourd'hui|Demain)\s*/,"");
   if(!m)return x.jour;const dd=m[1]+"/"+m[2];if(x.id===dayId(0))return "Aujourd'hui "+dd;if(x.id===dayId(1))return "Demain "+dd;if(ord(x.id)<ord(dayId(0)))return "Passée "+dd;return base||dd}
 function pick(id){ls.set("awr_cur",id);ls.set("awr_cur_d",dayId(0));ls.set("awr_go",1);location.reload()}
-function daysHtml(){return (D.listes||[]).map(x=>{const st=ls.get("awr_s_"+x.id,{st:{}}),n=Object.values(st.st||{}).filter(v=>v==="ok").length;
+function daysHtml(){return (D.listes||[]).map(x=>{const st=ls.get(sk(x),{st:{}}),n=Object.values(st.st||{}).filter(v=>v==="ok").length;
   return '<button type="button" class="day'+(x.id===D.liste.id?' on':'')+'" data-day="'+esc(x.id)+'"><b>'+esc(jourLbl(x))+'</b><span>'+n+' / '+x.items.length+' envoyés</span></button>'}).join("")}
 function bindDays(root){root.querySelectorAll("[data-day]").forEach(b=>b.onclick=e=>{e.stopPropagation();if(b.dataset.day===D.liste.id){go("p-envoi");return}pick(b.dataset.day)})}
 function initEnvoi(){
